@@ -22,9 +22,10 @@ course calls this the *ubiquitous language*.
   Simplified Technical English rules.
 - Clients see **Save**, **Publish** and **Live**, never "commit", "build" or "deploy".
 
-Known gaps, to fix as the code is touched: the welcome link is still called `Invites` in
-code, and signing in lives at `/cp/login` and in `LoginAction`, while the panel says
-**Sign in**.
+Two gaps were found and closed when the glossary was first written: welcome links were
+called `Invites` in code (now `WelcomeLinks`), and signing in lived at `/cp/login` (now
+`/cp/sign-in`, with `SignInAction`, `SignInThrottle` and `/cp/sign-out`). The database
+tables were renamed with them, by a new migration.
 
 ## When not to apply it
 

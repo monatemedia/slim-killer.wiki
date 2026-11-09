@@ -226,7 +226,7 @@ Proving who you are: email address and password, then a six-digit code.
 
 - **Client word:** Sign in, Sign out
 - **Not:** log in, login, log on
-- **In code:** `/cp/login` and `LoginAction` (to be renamed: see [[Rule 11|Rule-11-Speak-the-clients-words]])
+- **In code:** `/cp/sign-in`, `/cp/sign-out`, `SignInAction`, `SignInThrottle`
 
 ### Site owner
 
@@ -249,7 +249,7 @@ A single-use link, valid for 72 hours, that `hammer install`, `user:create` and 
 
 - **Client word:** welcome link
 - **Not:** invite, invitation, activation link
-- **In code:** `Invites` (to be renamed: see [[Rule 11|Rule-11-Speak-the-clients-words]])
+- **In code:** `WelcomeLinks`, the `/cp/welcome` address
 
 ## Hosting and tools
 

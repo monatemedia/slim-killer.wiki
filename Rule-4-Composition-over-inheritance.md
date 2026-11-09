@@ -20,7 +20,7 @@ implementation, never by extending a core class that may change in the next rele
 - `hammer` is a list of commands ([`src/Console/Command.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Console/Command.php)), combined by
   [`src/Console/Application.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Console/Application.php).
 - Signing in is several small pieces ([`src/Auth/PasswordHasher.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Auth/PasswordHasher.php),
-  [`src/Auth/Totp.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Auth/Totp.php), [`src/Auth/LoginThrottle.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Auth/LoginThrottle.php)) used together by one
+  [`src/Auth/Totp.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Auth/Totp.php), [`src/Auth/SignInThrottle.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Auth/SignInThrottle.php)) used together by one
   action.
 
 ## When not to apply it
