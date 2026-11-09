@@ -117,6 +117,21 @@ The fields at the top of a content file, between the two `---` lines: title, des
 - **Not:** metadata, header, YAML header
 - **In code:** `FrontMatter` (spike S4)
 
+### Graphic
+
+An image that is already optimised: a map, flag, logo, diagram or SVG. Kept in
+`content/graphics/` and copied into the site exactly as it is, never compressed. See
+[[Astro site rules]], rule 3.
+
+- **Not:** icon (unless it is one), asset, illustration
+
+### Photo
+
+An image the site compresses when it is built. Kept in `content/images/`.
+
+- **Client word:** photo, image
+- **Not:** picture, media, upload
+
 ### Schema
 
 The definition of a collection's fields, in the client site's `content.config.ts`. The single source of truth for every editing form.

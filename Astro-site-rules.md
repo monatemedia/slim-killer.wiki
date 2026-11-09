@@ -23,7 +23,8 @@ client-repo/
   site/                Astro project (package.json, astro.config.mjs, src/)
   content/             everything the client edits
     <collection>/      one folder per collection, one Markdown file per entry
-    images/            the client's photos
+    images/            the client's photos (compressed when the site is built)
+    graphics/          maps, flags, logos, diagrams, SVGs (never compressed)
     settings/          site-wide settings (see rule 5)
   .github/workflows/   build-site.yml, from Slim Killer's template
 ```
@@ -36,17 +37,26 @@ The test: "could the client want to change this sentence or photo without a deve
 If yes, it is content. Headings, intros, prices, team members, opening hours, the footer
 text: content. *Why:* the control panel can only edit what is in `content/`.
 
-**3. Two kinds of image, two places.** The client's photos live in `content/images/`.
-The theme's own images (logo, icons, background textures) live in `site/src/assets/`.
-*To settle:* how image fields point at `content/images/` so Astro still optimises them
-(the `image()` helper or a filename string; an open question since the PRD).
+**3. Three kinds of image, three places.**
+
+- **Photos** live in `content/images/`. Astro compresses them to WebP when it builds the
+  site.
+- **Graphics** live in `content/graphics/`: maps, flags, logos, diagrams and every SVG.
+  They are copied into the site exactly as they are. *Why:* they are already optimised;
+  compressing them again makes them worse and hardly smaller.
+- **The theme's own images** (its logo, icons, textures) live in `site/src/assets/`.
+
+An image field holds a file name (`"oryx.jpg"`). The site finds the file in
+`content/images/` with `import.meta.glob` at build time. The control panel decides
+photo or graphic when a file is uploaded: an SVG is always a graphic, and a PNG or JPEG
+that WebP makes less than about 25% smaller is a graphic too. The client never chooses.
 
 ## Collections and schemas
 
 **4. Every kind of content is a collection, with its own schema, in
 `site/src/content.config.ts`, loaded from `../content/<collection>`.** One schema per
 kind of page. A page that exists once (About, FAQ, Privacy) is its own collection with
-one entry, never one schema shared by different pages. *Why:* spike S3 found that a
+one entry, `content/<page>/index.md`, never one schema shared by different pages. *Why:* spike S3 found that a
 schema shared by six pages gives every page every other page's fields in the editor.
 
 **5. Site-wide settings are content too.** Phone numbers, email address, physical
@@ -104,6 +114,7 @@ publishing path does not change when it does.
 
 - [ ] The layout matches rule 1.
 - [ ] No client-editable text or photo is inside `site/src/` (rule 2).
+- [ ] No SVG, GIF or ICO in `content/images/`; graphics are in `content/graphics/` (rule 3).
 - [ ] Every page type has its own collection and schema (rule 4).
 - [ ] Settings are in `content/settings/` (rule 5).
 - [ ] Every field has a `title`, and every image and long-text field an `input` (rule 6).

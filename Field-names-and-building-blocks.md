@@ -51,7 +51,7 @@ design. She cannot break it.
 | `body` | A block's text, in Markdown | markdown |
 | `heroImage` | The large image at the top of the page | image |
 | `image` / `images` | An image, or a list of images, in a block | image |
-| `src` | Inside an image: the file name in `content/images/` | image |
+| `src` | Inside an image: the file name, in `content/images/` (a photo) or `content/graphics/` (a graphic) | image |
 | `alt` | Inside an image: what it shows, for people who cannot see it | text |
 | `focus` | Inside an image: the part to keep in view when it is cropped (optional) | text |
 | `label`, `href` | A link's text and address | text |
@@ -121,9 +121,5 @@ heroImage:
 
 ## To settle
 
-- **How `src` reaches Astro's image pipeline.** A file name in `content/images/`, found
-  by a helper from the package at build time, or a relative path that Astro's own
-  `image()` checks. The first is simpler for the control panel; the second lets Astro
-  report a missing image at build time. Settled in the first migration.
 - **`focus` in the editor.** A text field for now ("center 30%"). Later, a point the
   client clicks on the image.
