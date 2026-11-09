@@ -15,6 +15,12 @@ fetches the finished build. The host only needs PHP.
 - [[hammer doctor]]: the host checker, what each line means and how to fix it.
 - [[Users and sign in]]: adding people, welcome links, two-factor, recovery codes and resets.
 
+## How we build
+
+- [[Build philosophy]]: the twelve rules, one page each.
+- [[Glossary]]: one word for each idea, and the words we avoid.
+- [[Writing for clients]]: how to write anything a client reads.
+
 ## The idea in one picture
 
 ```
