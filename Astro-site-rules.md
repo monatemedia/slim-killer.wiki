@@ -56,8 +56,10 @@ address, social links, menus and footer text live in one settings collection
 **6. Every field carries its editor hint.** `.meta({ title })` with the label in the
 client's words; `input: 'image'` on every image field; `input: 'textarea'` or
 `'markdown'` on long text; `description` wherever a client might hesitate. Field names
-are camelCase English. *Why:* the control panel builds its forms from these (spike S3),
-and nothing else describes the fields. See the [[Glossary]] for "editor hint".
+follow [[Field names and building blocks]]: one name for one idea, groups instead of
+prefixes (`cta.heading`, not `ctaHeading`), and every image an `image()` of
+`{ src, alt }`. *Why:* the control panel builds its forms from these (spike S3), and
+nothing else describes the fields. See the [[Glossary]] for "editor hint".
 
 **7. Required only when the page breaks without it.** Everything else is `.optional()`
 or has a `.default()`. *Why:* every required field is one the client must fill in before
@@ -105,6 +107,8 @@ publishing path does not change when it does.
 - [ ] Every page type has its own collection and schema (rule 4).
 - [ ] Settings are in `content/settings/` (rule 5).
 - [ ] Every field has a `title`, and every image and long-text field an `input` (rule 6).
+- [ ] Field names follow [[Field names and building blocks]], and repeated shapes use its
+      building blocks (rule 6).
 - [ ] No MDX or HTML in bodies (rule 8).
 - [ ] `npm ci && npm run build` works on a clean checkout (rule 11).
 

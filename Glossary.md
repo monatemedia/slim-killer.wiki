@@ -72,6 +72,17 @@ The Markdown text of an entry, below the front matter.
 - **Client word:** text
 - **Not:** content (too broad)
 
+### Building block
+
+A shape of content that every client site uses the same way: an image, a link, a
+section, a quote, a call to action, a gallery, a card, and the page's search details.
+`@monatemedia/slim-killer-astro` gives each one's schema; each site's components decide
+how it looks. See [[Field names and building blocks]].
+
+- **Client word:** none; clients see the block's own name, for example "Section"
+- **Not:** component (that is the code that draws it), widget, module
+- **In code:** `image()`, `link()`, `seo()`, `card()`, `quote()`, `cta()`, `section()`, `gallery()`
+
 ### Collection
 
 A group of content files of one kind, with one schema: articles, packages, destinations.

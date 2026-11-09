@@ -10,5 +10,6 @@
 
 - [[Build philosophy]]
 - [[Astro site rules]]
+- [[Field names and building blocks]]
 - [[Glossary]]
 - [[Writing for clients]]
