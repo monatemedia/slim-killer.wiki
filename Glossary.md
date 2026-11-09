@@ -12,6 +12,13 @@ Sections: [The product](#the-product) · [Content](#content) · [Publishing](#pu
 
 ## The product
 
+### Astro site rules
+
+The rules a client's Astro site follows from its first day, so Slim Killer can be added
+after the client approves the website without rework. See [[Astro site rules]].
+
+- **Not:** site contract, site standard, the bible (fine in conversation)
+
 ### Client site
 
 One client's website project: their Astro site, theme, modules and content, in their own Git repository. It uses core.

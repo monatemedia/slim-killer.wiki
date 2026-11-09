@@ -9,5 +9,6 @@
 **How we build**
 
 - [[Build philosophy]]
+- [[Astro site rules]]
 - [[Glossary]]
 - [[Writing for clients]]
