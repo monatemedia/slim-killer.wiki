@@ -1,1 +1,33 @@
-Welcome to the slim-killer wiki!
+# Slim Killer
+
+A WordPress killer with personality. Client websites are fast, static **Astro** sites;
+clients edit them from any browser or phone in a small **PHP control panel** at `/cp` on
+their own domain. Saving commits to GitHub, GitHub Actions builds the site, and the host
+fetches the finished build. The host only needs PHP.
+
+> **Status:** early. The command-line tool (`hammer`) and the host checker
+> (`hammer doctor`) exist; the control panel is next.
+
+## Start here
+
+- [[Host requirements]]: what a server needs, and what Slim Killer accepts instead.
+- [[Installing on a new host]]: from an empty hosting account to a passing doctor.
+- [[hammer doctor]]: the host checker, what each line means and how to fix it.
+
+## The idea in one picture
+
+```
+ client's phone/browser
+        │  edits
+        ▼
+ /cp  (PHP control panel)  ──commit──▶  the site's GitHub repository
+        ▲                                         │
+        │ fetch the finished build                ▼
+ cron (every minute)  ◀──"build ready"──  GitHub Actions builds the Astro site
+```
+
+## For developers
+
+The code lives at [monatemedia/slim-killer](https://github.com/monatemedia/slim-killer).
+Read `BUILD_PHILOSOPHY.md` before changing code. AI coding assistants pick up their
+instructions from `AGENTS.md`.
