@@ -1,7 +1,7 @@
 # Installing on a new host
 
-From an empty hosting account to a passing [[hammer doctor]]. The control panel itself
-is not built yet; this page grows with it.
+From an empty hosting account to a passing [[hammer doctor]] and your own account in the
+control panel. This page grows as Slim Killer does.
 
 You need SSH access to the hosting account (on Hostinger: hPanel → Advanced → SSH
 Access shows the host, port and user).
@@ -68,3 +68,41 @@ Wait two minutes and run the doctor again: the cron line should now be **PASS**.
 Every **FAIL** line comes with a hint. **WARN** lines mean Slim Killer works, with a
 limitation or an accepted alternative (see [[Host requirements]]). When the last line
 says "Ready for Slim Killer", the host is ready.
+
+The doctor also ends with a private link to the **setup page**, which shows the same
+report in a browser (see [[hammer doctor#the-setup-page]]).
+
+## 7. Install
+
+```sh
+/opt/alt/php84/usr/bin/php hammer install \
+    --url=https://example.com \
+    --email=you@example.com \
+    --name="Your Name" \
+    --site-name="Example Company"
+```
+
+This:
+
+- writes the site's settings to `.env` (see below), never overwriting a value already there;
+- creates the SQLite database in `storage/`;
+- creates your account, as an **administrator**;
+- prints a **welcome link**, valid for 72 hours.
+
+Open the link, choose a password and set up two-factor with your phone. From then on,
+`/cp/` is the sign-in page. To add the client, see [[Users and sign in]].
+
+Running `install` again on an installed site changes nothing and says so.
+
+## Settings in `.env`
+
+`.env` sits next to `hammer`, outside the web root. `install` writes it; you can also
+copy `.env.example` and edit it by hand.
+
+| Setting | What it is | Example |
+|---|---|---|
+| `APP_URL` | The website's address, used in the links `hammer` prints. | `https://example.com` |
+| `APP_NAME` | The site's own name. Authenticator apps show it next to the six-digit code, and it heads the downloaded recovery codes. Without it: "Slim Killer". | `Honey Badger Namibia` |
+
+> `APP_NAME` is in place but has not yet been tried on a client site; that happens with
+> the first pilot site.

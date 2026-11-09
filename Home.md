@@ -5,14 +5,15 @@ clients edit them from any browser or phone in a small **PHP control panel** at 
 their own domain. Saving commits to GitHub, GitHub Actions builds the site, and the host
 fetches the finished build. The host only needs PHP.
 
-> **Status:** early. The command-line tool (`hammer`) and the host checker
-> (`hammer doctor`) exist; the control panel is next.
+> **Status:** early. `hammer`, the host checker, installation and the control panel's
+> sign-in (with two-factor for everyone) work. Editing content is next.
 
 ## Start here
 
 - [[Host requirements]]: what a server needs, and what Slim Killer accepts instead.
 - [[Installing on a new host]]: from an empty hosting account to a passing doctor.
 - [[hammer doctor]]: the host checker, what each line means and how to fix it.
+- [[Users and sign in]]: adding people, welcome links, two-factor, recovery codes and resets.
 
 ## The idea in one picture
 
