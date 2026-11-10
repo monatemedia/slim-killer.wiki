@@ -146,6 +146,14 @@ The definition of a collection's fields, in the client site's `content.config.ts
 
 - **Not:** model, blueprint, field definition (in the control panel)
 
+### Web address
+
+The last part of a page's address on the site (`/destinations/namibia/`). It comes from the entry's file or folder name. The panel shows it but does not change it: a new address breaks links, so changing it is the developer's job.
+
+- **Client word:** Web address
+- **Not:** URL, permalink, slug (to clients)
+- **In code:** `slug`
+
 ## Publishing
 
 ### Build
@@ -160,6 +168,14 @@ GitHub Actions turning the client site into finished web pages (`astro build`), 
 One recorded change in Git. One save makes one commit, with its text and images together.
 
 - **Client word:** (not shown; clients see Save)
+
+### Conflict
+
+Someone else saved the same page after this person opened it. Nothing is written: the form keeps what she typed, and the panel fetches the newer version, so Discard changes shows it.
+
+- **Client word:** "Someone saved this page after you opened it"
+- **Not:** clash, merge conflict, collision
+- **In code:** `SaveResult::conflict()`
 
 ### dist branch
 
@@ -224,6 +240,14 @@ A web address one system calls to tell another that something happened. GitHub c
 - **Client word:** (not shown)
 - **Not:** doorbell (except as the picture above), callback, ping, hook (on its own)
 - **In code:** `/cp/hooks/build-ready` (planned)
+
+### Working copy
+
+The host's copy of the client site's content, which the panel reads from. GitHub holds the real version; the panel updates its copy after each save, and after a conflict.
+
+- **Client word:** none; clients never see it
+- **Not:** cache, local copy, checkout
+- **In code:** `ContentRepository`
 
 ## People and signing in
 
