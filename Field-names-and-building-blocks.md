@@ -40,7 +40,7 @@ design. She cannot break it.
 
 | Name | Meaning | Editor |
 |---|---|---|
-| `title` | The page's heading. The browser tab and search results show it as "title — shortName" | text |
+| `title` | The page's heading. The browser tab and search results show it as "title — shortName". A line break starts a new line in the heading; the tab shows a space | text |
 | `description` | The page's description in search results | textarea |
 | `eyebrow` | The small heading above a heading | text |
 | `heading` | A block's heading | text |
@@ -55,9 +55,15 @@ design. She cannot break it.
 | `label`, `href` | A link's text and address | text |
 | `background` | A named background from the site's design | select |
 | `imageSide` | Which side a section's image is on: `left` or `right`; empty lets the page decide (optional) | select |
-| `heroButton` | The text on the button in the page's opening, when the page decides where it goes | text |
+| `heroButton` | The button in the page's opening: a `link()` | text |
+| `grid` | The heading and the line under it, above a list of cards | text |
+| `order` | An entry's place in lists: 1 first, then 2 | number |
 | `businessName` | In the settings: the full, official business name | text |
 | `shortName` | In the settings: the name people use day to day; it ends every tab title | text |
+| `phone`, `email`, `address` | In the settings: contact details; the `tel:` link is worked out from `phone` | text |
+| `social` | In the settings: links to the business's pages, for example `social.facebook` | text |
+| `mainMenu`, `infoMenu` | In the settings: lists of `link()`, for the header and the footer | list |
+| `headerButton` | In the settings: the button in the header, a `link()` | text |
 
 The page's opening (`title`, `eyebrow`, `lead`, `heroImage`) stays at the top level and
 is not a group: every page has one, and the page template reads it directly.
@@ -93,6 +99,14 @@ explains in its help text what search engines do with it.
 **Site-wide names live in the settings,** `content/settings/index.md`: `businessName`
 and `shortName`. The layout builds every tab title as "title — shortName"; pages pass
 only their own title. There is no separate search title.
+
+**Pages that exist once** are collections with one entry, `content/<page>/index.md`:
+`home`, `about`, `not-found`, and so on. A page that lists a collection keeps its own
+text in `content/<collection>-list/index.md` (`articles-list`), because the collection's
+own name is taken by its entries.
+
+**Text marked `markdown` is rendered as Markdown** by the site (Astro's own processor,
+straight quotes kept as typed). Templates never split text into paragraphs themselves.
 
 **A shared page shows its main image** (`heroImage`), or the site's default image when
 the page has none. There is no separate share image.

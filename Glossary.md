@@ -125,6 +125,14 @@ An image that is already optimised: a map, flag, logo, diagram or SVG. Kept in
 
 - **Not:** icon (unless it is one), asset, illustration
 
+### List page
+
+A page that lists the entries of a collection, such as /articles/. Its own text (heading,
+introduction, banner) is in `content/<collection>-list/index.md`.
+
+- **Client word:** the page's name, for example "Articles list"
+- **Not:** index page, archive, overview
+
 ### Photo
 
 An image the site compresses when it is built. Kept in `content/images/`.

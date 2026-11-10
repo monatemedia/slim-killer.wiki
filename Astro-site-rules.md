@@ -26,6 +26,8 @@ client-repo/
     images/            the client's photos (compressed when the site is built)
     graphics/          maps, flags, logos, diagrams, SVGs (never compressed)
     settings/          site-wide settings (see rule 5)
+    <page>/index.md    a page that exists once: home, about, not-found
+    <collection>-list/ a list page's own text: articles-list
   .github/workflows/   build-site.yml, from Slim Killer's template
 ```
 
