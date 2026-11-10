@@ -13,7 +13,7 @@ how the block looks.
 
 ## Naming rules
 
-**N1. camelCase English nouns.** `heroImage`, `socialImage`, `faqs`. No abbreviations
+**N1. camelCase English nouns.** `heroImage`, `imageSide`, `faqs`. No abbreviations
 except `seo`, `cta`, `faq` and `href`.
 
 **N2. One name for one idea.** Use the names in the table below. If a field means the
@@ -42,13 +42,12 @@ design. She cannot break it.
 |---|---|---|
 | `title` | The page's heading. The browser tab and search results show it as "title — shortName" | text |
 | `description` | The page's description in search results | textarea |
-| `socialImage` | The image shown when the page is shared (optional) | image |
 | `eyebrow` | The small heading above a heading | text |
 | `heading` | A block's heading | text |
 | `subheading` | The line under a heading | text |
 | `lead` | The page's opening paragraph, under the title | textarea |
 | `body` | A block's text, in Markdown | markdown |
-| `heroImage` | The large image at the top of the page | image |
+| `heroImage` | The large image at the top of the page, and the image shown when the page is shared | image |
 | `image` / `images` | An image, or a list of images, in a block | image |
 | `src` | Inside an image: the file name, in `content/images/` (a photo) or `content/graphics/` (a graphic) | image |
 | `alt` | Inside an image: what it shows, for people who cannot see it | text |
@@ -72,7 +71,7 @@ schema with its labels and editor hints already set.
 |---|---|---|
 | `image()` | `{ src, alt, focus? }` | Every image |
 | `link()` | `{ label, href }` | Buttons and links |
-| `seo(shortName)` | `title`, `description`, `socialImage?` | Spread into every collection that makes pages |
+| `seo(shortName)` | `title`, `description` | Spread into every collection that makes pages |
 | `card()` | `{ image?, text }` | How an entry shows in a list of cards |
 | `quote()` | `{ text, cite }` | A quote and who said it |
 | `cta()` | `{ heading, subheading?, label, href }` | The "book now" banner |
@@ -94,6 +93,9 @@ explains in its help text what search engines do with it.
 **Site-wide names live in the settings,** `content/settings/index.md`: `businessName`
 and `shortName`. The layout builds every tab title as "title — shortName"; pages pass
 only their own title. There is no separate search title.
+
+**A shared page shows its main image** (`heroImage`), or the site's default image when
+the page has none. There is no separate share image.
 
 A site can add fields to a block (`section().extend({ people: … })`) and can have
 fields of its own, if the names follow N1 to N7.
