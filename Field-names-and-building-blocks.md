@@ -13,7 +13,7 @@ how the block looks.
 
 ## Naming rules
 
-**N1. camelCase English nouns.** `heroImage`, `seoTitle`, `faqs`. No abbreviations
+**N1. camelCase English nouns.** `heroImage`, `socialImage`, `faqs`. No abbreviations
 except `seo`, `cta`, `faq` and `href`.
 
 **N2. One name for one idea.** Use the names in the table below. If a field means the
@@ -40,9 +40,8 @@ design. She cannot break it.
 
 | Name | Meaning | Editor |
 |---|---|---|
-| `title` | The page's heading, and its title in search results unless `seoTitle` is set | text |
+| `title` | The page's heading. The browser tab and search results show it as "title — shortName" | text |
 | `description` | The page's description in search results | textarea |
-| `seoTitle` | A different title for search results (optional) | text |
 | `socialImage` | The image shown when the page is shared (optional) | image |
 | `eyebrow` | The small heading above a heading | text |
 | `heading` | A block's heading | text |
@@ -56,7 +55,10 @@ design. She cannot break it.
 | `focus` | Inside an image: the part to keep in view when it is cropped (optional) | text |
 | `label`, `href` | A link's text and address | text |
 | `background` | A named background from the site's design | select |
-| `imageSide` | Which side a section's image is on: `left` or `right` | select |
+| `imageSide` | Which side a section's image is on: `left` or `right`; empty lets the page decide (optional) | select |
+| `heroButton` | The text on the button in the page's opening, when the page decides where it goes | text |
+| `businessName` | In the settings: the full, official business name | text |
+| `shortName` | In the settings: the name people use day to day; it ends every tab title | text |
 
 The page's opening (`title`, `eyebrow`, `lead`, `heroImage`) stays at the top level and
 is not a group: every page has one, and the page template reads it directly.
@@ -70,15 +72,28 @@ schema with its labels and editor hints already set.
 |---|---|---|
 | `image()` | `{ src, alt, focus? }` | Every image |
 | `link()` | `{ label, href }` | Buttons and links |
-| `seo()` | `title`, `description`, `seoTitle?`, `socialImage?` | Spread into every collection that makes pages |
+| `seo(shortName)` | `title`, `description`, `socialImage?` | Spread into every collection that makes pages |
 | `card()` | `{ image?, text }` | How an entry shows in a list of cards |
 | `quote()` | `{ text, cite }` | A quote and who said it |
 | `cta()` | `{ heading, subheading?, label, href }` | The "book now" banner |
-| `section()` | `{ eyebrow?, heading, body?, image?, imageSide, background?, quote? }` | Text with an image beside it |
+| `section()` | `{ eyebrow?, heading, body?, image?, imageSide?, background?, quote? }` | Text with an image beside it |
 | `gallery()` | `{ heading?, background?, images }` | A set of images |
 
 `section()` and `gallery()` take the site's background names:
 `section({ backgrounds: ['light', 'sand', 'dark'] })`.
+
+**A block shows only what the page draws.** If a page leaves out part of a block, the
+schema leaves it out too, so the client never fills in a field that changes nothing:
+`section({ omit: ['eyebrow', 'imageSide'] })`.
+
+**Search limits are build rules.** `seo(shortName)` limits `title` to what is left of 60
+characters after " — shortName", and `description` to 160, with `.max()`. A text over
+the limit stops the build, and the control panel stops typing at the limit. Each field
+explains in its help text what search engines do with it.
+
+**Site-wide names live in the settings,** `content/settings/index.md`: `businessName`
+and `shortName`. The layout builds every tab title as "title — shortName"; pages pass
+only their own title. There is no separate search title.
 
 A site can add fields to a block (`section().extend({ people: … })`) and can have
 fields of its own, if the names follow N1 to N7.
@@ -93,7 +108,7 @@ import { seo, card, image, section } from '@monatemedia/slim-killer-astro/schema
 const destinations = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: '../content/destinations' }),
   schema: z.object({
-    ...seo(),
+    ...seo(shortName),
     card: card(),
     eyebrow: z.string().optional().meta({ title: 'Small heading above the title' }),
     heroImage: image({ title: 'Main image' }),

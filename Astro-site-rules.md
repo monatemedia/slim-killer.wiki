@@ -59,9 +59,10 @@ kind of page. A page that exists once (About, FAQ, Privacy) is its own collectio
 one entry, `content/<page>/index.md`, never one schema shared by different pages. *Why:* spike S3 found that a
 schema shared by six pages gives every page every other page's fields in the editor.
 
-**5. Site-wide settings are content too.** Phone numbers, email address, physical
-address, social links, menus and footer text live in one settings collection
-(`content/settings/`), not in constants inside components.
+**5. Site-wide settings are content too.** The business names (`businessName`,
+`shortName`), phone numbers, email address, physical address, social links, menus and
+footer text live in one settings collection (`content/settings/index.md`), not in
+constants inside components.
 
 **6. Every field carries its editor hint.** `.meta({ title })` with the label in the
 client's words; `input: 'image'` on every image field; `input: 'textarea'` or
