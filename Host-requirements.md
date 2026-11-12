@@ -18,7 +18,8 @@ checked, separately.
 | What | Why |
 |---|---|
 | **PHP 8.4 or newer**, for the website and for the command line | Slim Killer's code uses PHP 8.4. On the command line, naming the full path of a PHP 8.4 binary is fine (for example `/opt/alt/php84/usr/bin/php`). |
-| Extensions: `curl`, `openssl`, `json`, `pdo_sqlite`, `zip`, `gd`, `mbstring`, `fileinfo` | Talking to GitHub, encryption, the control panel database, unpacking builds, resizing photos, text in any language, checking uploads. |
+| Extensions: `curl`, `openssl`, `json`, `pdo_sqlite`, `zip`, `gd`, `exif`, `mbstring`, `fileinfo` | Talking to GitHub, encryption, the control panel database, unpacking builds, resizing photos, turning phone photos the right way up, text in any language, checking uploads. |
+| GD that can **write JPEG** | Every uploaded photo is re-encoded as a JPEG (PNGs with transparency stay PNG). The doctor writes a test image to be sure. |
 | These functions **not** disabled: `curl_init`, `curl_exec`, `fopen`, `file_put_contents`, `rename`, `unlink`, `mkdir`, `rmdir`, `flock`, `random_bytes`, `hash_hmac` | Saving, fetching and switching builds. |
 | Outgoing HTTPS to `api.github.com` and `codeload.github.com` | Saves are committed through the GitHub API; builds are downloaded from codeload. |
 | `.htaccess` rewrites (Apache `mod_rewrite` with `AllowOverride`, or LiteSpeed) | The site is switched to a new build by changing one rewrite rule. |
@@ -31,7 +32,6 @@ checked, separately.
 |---|---|
 | `sodium` extension | Uses `openssl` for encryption. (It was missing on every PHP version on the host we tested.) |
 | `intl` extension | Dates and numbers fall back to plain formats. |
-| GD cannot write WebP | Uploaded photos are saved as JPEG (larger files). |
 | `exec`, `shell_exec`, `system`, `passthru`, `proc_open`, `popen`, `symlink` disabled | Nothing. Slim Killer never runs shell commands or makes symlinks, so this is fine. |
 | Default `php` command is too old | Use the full path of a newer binary in cron and for `hammer`. The doctor finds it. |
 
