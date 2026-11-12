@@ -156,6 +156,7 @@ copy `.env.example` and edit it by hand.
 | `GITHUB_TOKEN` | The fine-grained token (step 8). Never commit it. | |
 | `GITHUB_CONTENT_FOLDER` | The folder in the repository that holds the content. | `content` |
 | `WEB_ROOT` | The folder the website is served from. | `~/domains/example.com/public_html` |
+| `HIDE_FROM_SEARCH` | `true` on a test copy (a staging address): asks search engines not to list the website. Run `web:install` again after changing it. Leave empty on the real site. | `true` |
 | `WEBHOOK_SECRET` | Signs "a build is ready". The same value as the repository's `SLIM_KILLER_WEBHOOK_SECRET`. Empty turns the webhook off; cron still publishes. | |
 
 > `APP_NAME` is in place but has not yet been tried on a client site; that happens with
