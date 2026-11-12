@@ -9,6 +9,7 @@
 **How we build**
 
 - [[Build philosophy]]
+- [[Slim Killer rules]]
 - [[Astro site rules]]
 - [[Field names and building blocks]]
 - [[Glossary]]

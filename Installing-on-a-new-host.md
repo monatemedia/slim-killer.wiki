@@ -94,6 +94,54 @@ Open the link, choose a password and set up two-factor with your phone. From the
 
 Running `install` again on an installed site changes nothing and says so.
 
+## 8. Connect saving and publishing
+
+Saving commits to the site's GitHub repository; publishing fetches the built site from
+its `dist` branch. Both use one **fine-grained token** on that one repository, with
+**Contents: read and write** and **Actions: read** (Actions lets the panel show how far
+a publish has got). Make a webhook secret too:
+
+```sh
+/opt/alt/php84/usr/bin/php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
+```
+
+Put these in `.env` (see the table below): `GITHUB_REPOSITORY`, `GITHUB_TOKEN`,
+`WEB_ROOT` and `WEBHOOK_SECRET`. Type the token and secret in with an editor or a hidden
+prompt (`read -rs`), never as part of a command that lands in your shell history.
+
+In the site's repository on GitHub (Settings → Secrets and variables → Actions):
+
+- secret `SLIM_KILLER_WEBHOOK_SECRET`: the same value as `WEBHOOK_SECRET`;
+- variable `SITE_URL`: the website's address, for example `https://example.com`.
+
+Then set up the web root and put the website in place:
+
+```sh
+/opt/alt/php84/usr/bin/php hammer web:install
+/opt/alt/php84/usr/bin/php hammer deploy:fetch
+```
+
+`web:install` moves an existing `.htaccess` aside (as `.htaccess.before-slim-killer`)
+rather than overwriting it. Run it again after every Slim Killer update.
+
+Last, a second cron job as a safety net, every five minutes (`*/5 * * * *`), in case a
+build's webhook call is missed:
+
+```sh
+/opt/alt/php84/usr/bin/php /home/<user>/slim-killer/hammer deploy:fetch
+```
+
+To check: save a small change in `/cp`. The panel shows **Saved → Building → Going live
+→ Live**; the website changes a few seconds after the build finishes. If the build's
+"Tell the website a build is ready" step says anything other than "The website answered
+202", the cron job still publishes it within five minutes.
+
+To go back to the previous version of the website:
+
+```sh
+/opt/alt/php84/usr/bin/php hammer deploy:rollback
+```
+
 ## Settings in `.env`
 
 `.env` sits next to `hammer`, outside the web root. `install` writes it; you can also
@@ -102,7 +150,13 @@ copy `.env.example` and edit it by hand.
 | Setting | What it is | Example |
 |---|---|---|
 | `APP_URL` | The website's address, used in the links `hammer` prints. | `https://example.com` |
-| `APP_NAME` | The site's own name. Authenticator apps show it next to the six-digit code, and it heads the downloaded recovery codes. Without it: "Slim Killer". | `Honey Badger Namibia` |
+| `APP_NAME` | The site's own name. Authenticator apps show it next to the six-digit code, and it heads the downloaded recovery codes. Without it: "Slim Killer". | `Example Company` |
+| `GITHUB_REPOSITORY` | The site's repository, `owner/name`. | `example/example-site` |
+| `GITHUB_BRANCH` | The branch saves go to. | `main` |
+| `GITHUB_TOKEN` | The fine-grained token (step 8). Never commit it. | |
+| `GITHUB_CONTENT_FOLDER` | The folder in the repository that holds the content. | `content` |
+| `WEB_ROOT` | The folder the website is served from. | `~/domains/example.com/public_html` |
+| `WEBHOOK_SECRET` | Signs "a build is ready". The same value as the repository's `SLIM_KILLER_WEBHOOK_SECRET`. Empty turns the webhook off; cron still publishes. | |
 
 > `APP_NAME` is in place but has not yet been tried on a client site; that happens with
 > the first pilot site.

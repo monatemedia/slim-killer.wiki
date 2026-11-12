@@ -189,7 +189,7 @@ The host downloading a finished build from GitHub and unpacking it into a new re
 
 - **Client word:** Publishing (the "Going live" stage)
 - **Not:** deploy, pull (used for the principle "the host pulls"), sync, download
-- **In code:** `hammer deploy:fetch` (planned)
+- **In code:** `hammer deploy:fetch`
 
 ### Live
 
@@ -217,6 +217,7 @@ One finished build, unpacked into its own folder on the host. The site shows one
 Switching back to the previous release.
 
 - **Client word:** Go back to the previous version
+- **In code:** `hammer deploy:rollback`
 - **Not:** revert (that is a Git word for something else)
 
 ### Save
@@ -239,7 +240,7 @@ A web address one system calls to tell another that something happened. GitHub c
 
 - **Client word:** (not shown)
 - **Not:** doorbell (except as the picture above), callback, ping, hook (on its own)
-- **In code:** `/cp/hooks/build-ready` (planned)
+- **In code:** `/cp/hooks/build-ready` (`BuildReadyAction`)
 
 ### Working copy
 

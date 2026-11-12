@@ -48,6 +48,6 @@ checked, separately.
 
 | Host and plan | Result | Notes |
 |---|---|---|
-| Hostinger Premium (shared, LiteSpeed, CloudLinux) | **Works** | Website PHP 8.4. Command line defaults to PHP 8.3: use `/opt/alt/php84/usr/bin/php`. All PHP versions from 5.6 to 8.5 installed. No `sodium`. Cron every minute works. No Node.js, which Slim Killer does not need. |
+| Hostinger Premium (shared, LiteSpeed, CloudLinux) | **Works** | Website PHP 8.4. Command line defaults to PHP 8.3: use `/opt/alt/php84/usr/bin/php`. All PHP versions from 5.6 to 8.5 installed. No `sodium`. Cron every minute works. No Node.js, which Slim Killer does not need. LiteSpeed does not reliably show an `ErrorDocument` page behind rewrites, so Slim Killer answers missing pages with a small script instead. Hostinger's CDN (`server: hcdn`) sits in front and passes the 404 page through. A build goes live about 2 seconds after its webhook call. |
 
 Tried another host? Run `php hammer doctor` there and open an issue with the output.
