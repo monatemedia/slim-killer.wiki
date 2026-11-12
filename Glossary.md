@@ -135,10 +135,18 @@ introduction, banner) is in `content/<collection>-list/index.md`.
 
 ### Photo
 
-An image the site compresses when it is built. Kept in `content/images/`.
+An image the site compresses when it is built. Kept in `content/images/`. The panel takes a new one through **Upload a new photo** (checked, turned the right way up, at most 2400 px, saved as JPEG) and offers the existing ones through **Choose a photo**. Its file name comes from the uploaded file, or from its description when that name says nothing.
 
 - **Client word:** photo, image
+- **In code:** `PhotoProcessor`, `StagedPhotos`, `PhotoLibrary`
 - **Not:** picture, media, upload
+
+### Preview
+
+A small copy of a photo or graphic (at most 400 px), made by the site's build so the panel can show it. Never shown to visitors.
+
+- **In code:** `_slim-killer/previews/`, `tools/export-previews.mjs`, `/cp/photos/<name>`
+- **Not:** thumbnail
 
 ### Schema
 
