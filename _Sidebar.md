@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Host requirements]]
+- [[Choosing a host]]
 - [[Installing on a new host]]
 - [[hammer doctor]]
 - [[Users and sign in]]
