@@ -30,7 +30,7 @@ website or support says is a **claim** until then.
 | xneelo | SSH off by default; **on request** for shared Web Hosting | Claim | Only the main FTP user can log in over SSH. On a managed server the client can switch SSH on in the control panel. Source: xneelo help centre, "Enable SSH via the xneelo Control Panel". |
 | Domains.co.za | "SSH access and WP-CLI", Git, cron, PHP version selector, LiteSpeed, cPanel | Claim | Their hosting page lists SSH under developer features but not which plans include it, and names PHP 8.3 as the default without mentioning 8.4. Ask before moving a client. |
 | HostAfrica | SSH **on request** on all shared plans; cron included; DirectAdmin | Claim | PHP listed as "7.x - latest", 8.4 not named. Ask before moving a client. |
-| Afrihost | Asked whether SSH can be enabled on shared hosting | **Waiting** | Managed and self-managed servers include SSH (jailed on managed). Shared hosting: question sent to hosting@afrihost.com, November 2026. |
+| Afrihost | Asked whether SSH can be enabled on shared hosting | **Waiting** | Managed and self-managed servers include SSH (jailed on managed). Shared hosting: questions sent to hosting@afrihost.com on 19 November 2026; no answer yet. |
 
 Recommendation for a new client who needs the control panel: **Hostinger**, until another
 host has passed the doctor. For a client who wants to stay with a host on this list,
