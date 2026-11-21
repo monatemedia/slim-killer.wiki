@@ -8,7 +8,7 @@ One word for each idea, used the same way in conversation, code, documents and t
 
 A new term goes here before it is used. If you find two words for one idea, pick one here and change the other.
 
-Sections: [The product](#the-product) · [Content](#content) · [Publishing](#publishing) · [People and signing in](#people-and-signing-in) · [Hosting and tools](#hosting-and-tools) · [Building the code](#building-the-code)
+Sections: [The product](#the-product) · [Content](#content) · [Publishing](#publishing) · [People and signing in](#people-and-signing-in) · [Hosting and tools](#hosting-and-tools) · [Forms](#forms) · [Building the code](#building-the-code)
 
 ## The product
 
@@ -363,6 +363,46 @@ A throwaway copy of a client site used for spikes, so the real site is never tou
 A short experiment that answers one question and is then thrown away. Slim Killer's spikes S1 to S5 tested committing from PHP, fetching builds, reading Astro's schemas, editing files without changing them, and timing a save to live.
 
 - **Not:** prototype (a prototype is kept), proof of concept
+
+## Forms
+
+### Batch
+
+Held messages sent together in one email while the circuit breaker is on, every 15 minutes by default.
+
+- **Client word:** "messages now come together in one email"
+- **Not:** digest, bundle, queue flush
+- **In code:** `Letters::several()`, `batchEvery`
+
+### Circuit breaker
+
+The contact form's guard against a flood of email. Up to 10 emails an hour go out at once; past that it turns on, tells the business once, and sends held messages in batches until a quiet spell turns it off. It keeps the host from blocking the account for sending too much.
+
+- **Client word:** "your contact form is busy"
+- **Not:** throttle, rate limit (that is the limit per visitor), cap
+- **In code:** `Outbox`, `breaker.txt`, `sendAtOnce`
+
+### Contact form helper
+
+The one PHP file (`contact.php`) that a site's contact form posts to. It checks the form, stops spam and emails the message. It lives in the `slim-killer-forms` repository and is copied into each site.
+
+- **Client word:** contact form
+- **Not:** form handler, mailer, contact script
+- **In code:** `ContactHandler`; the repository `monatemedia/slim-killer-forms`
+
+### Held message
+
+A message waiting to be sent: the circuit breaker is on, or the host couldn't send. Kept outside the website, readable by the account only, and deleted the moment it is sent.
+
+- **Not:** queued, stored, saved (a held message is never kept for its own sake)
+- **In code:** `Delivery::Held`, the `held/` folder
+
+### Send what is due
+
+The command that sends a batch whose time has come, or a held message the host can now send: `php contact.php send-due`. Cron runs it every minute; posting the form also does it.
+
+- **Not:** flush, process the queue
+- **In code:** `Outbox::sendDue()`
 
 ## Building the code
 
