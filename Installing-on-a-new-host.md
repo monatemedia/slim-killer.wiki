@@ -58,7 +58,8 @@ website about itself, and deletes the folder again.
 ## 5. Add the cron job
 
 The doctor prints the exact line under "Cron has not run yet". Add it in your host's
-control panel as a custom cron job that runs every minute (`* * * * *`). On Hostinger:
+control panel as a custom cron job that runs every minute (`* * * * *`). It is the only
+cron job Slim Killer needs: `hammer cron:run` does everything that runs on a timer. On Hostinger:
 Websites → your site → Advanced → Cron Jobs → Custom, with every field set to "Every …".
 
 Wait two minutes and run the doctor again: the cron line should now be **PASS**.
@@ -124,17 +125,13 @@ Then set up the web root and put the website in place:
 `web:install` moves an existing `.htaccess` aside (as `.htaccess.before-slim-killer`)
 rather than overwriting it. Run it again after every Slim Killer update.
 
-Last, a second cron job as a safety net, every five minutes (`*/5 * * * *`), in case a
-build's webhook call is missed:
-
-```sh
-/opt/alt/php84/usr/bin/php /home/<user>/slim-killer/hammer deploy:fetch
-```
+There is no second cron job: every five minutes, the cron line from step 5 checks for a
+build whose webhook call was missed.
 
 To check: save a small change in `/cp`. The panel shows **Saved → Building → Going live
 → Live**; the website changes a few seconds after the build finishes. If the build's
 "Tell the website a build is ready" step says anything other than "The website answered
-202", the cron job still publishes it within five minutes.
+202", cron still publishes it within five minutes.
 
 To go back to the previous version of the website:
 

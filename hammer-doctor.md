@@ -32,8 +32,9 @@ functions, limits and image support.
 - *PHP for cron and hammer*: the binary to use, and every PHP version installed.
 - *Storage folder*: can Slim Killer write its files?
 - *GitHub*: can this server reach `api.github.com` and `codeload.github.com`?
-- *Cron*: has `hammer cron:heartbeat` run in the last three minutes, and with which PHP?
-  Before the first run it prints the exact line to add.
+- *Cron*: has `hammer cron:run` run in the last three minutes, and with which PHP?
+  Before the first run it prints the exact line to add. A host that still runs the older
+  `cron:heartbeat` line gets a warning with the new one.
 
 **Website** runs the same PHP checks against your website's PHP, then tests the web
 server: do `.htaccess` rewrites work, and are folder listings blocked? Without `--url`

@@ -42,7 +42,7 @@ checked, separately.
 | `memory_limit` | 128 MB or more | Re-encoding large photos. Fetching a 30 MB build used under 25 MB. |
 | `max_execution_time` | 30 seconds or more | Fetching and switching a real 30 MB, 217-file build took 2 to 3 seconds. |
 | `upload_max_filesize` and `post_max_size` | 10 MB or more | Photos straight from a phone are often 5 to 10 MB. |
-| Cron | every minute | Picks up new builds and runs background jobs. Set it in your host's control panel; the doctor gives the exact line. |
+| Cron | every minute | One line, `hammer cron:run`: it sends the contact form's held messages and checks for a missed build. Set it in your host's control panel; the doctor gives the exact line. Every 2 minutes works too. |
 
 ## Tested hosts
 

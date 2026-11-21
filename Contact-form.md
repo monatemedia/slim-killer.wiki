@@ -55,9 +55,14 @@ Nothing else: no database, no copy of sent messages, no log. The privacy policy 
 ## Cron: one line
 
 Something must send a batch when it is due, even if nobody writes in. On a host with
-Slim Killer, the one cron line (`hammer cron:run`, every minute) runs
-`php contact.php send-due`. On a website without Slim Killer, add that command as a cron
-job every minute, with the website's PHP (on Hostinger `/opt/alt/php84/usr/bin/php`).
+Slim Killer, the one cron line (`hammer cron:run`, every minute) does it: it loads the
+live release's `contact.php` and sends what is due, so the website needs no cron line of
+its own. On a website without Slim Killer, add `php contact.php send-due` as a cron job
+every minute, with the website's PHP (on Hostinger `/opt/alt/php84/usr/bin/php`).
+
+Without `dataDir`, held messages are kept in a folder named after the website's first
+address. On Slim Killer each publish puts the website in a new folder, so a folder named
+after where `contact.php` sits would leave held messages behind.
 
 ## Before a site goes live
 
@@ -67,11 +72,17 @@ job every minute, with the website's PHP (on Hostinger `/opt/alt/php84/usr/bin/p
 - [ ] Send a real message from a phone, as WhatsApp and as email. Check it arrives,
       check spam, and reply to it.
 - [ ] The cron line is running (`hammer doctor`, or the host's cron log).
+- [ ] With the circuit breaker on (send 11 test messages in an hour), the next batch
+      arrives within 15 minutes. This shows that cron and the website use the same data
+      folder.
 - [ ] Set `dataDir` to a folder in the account's home, outside the website, if the
       host's temporary folder is shared with other accounts.
 
 ## Lessons from past builds
 
+- **Name the data folder after the site, not the file's folder.** Slim Killer moves the
+  website to a new folder with every publish. A data folder named after `__DIR__` would
+  have left held messages behind at each publish. Found while building `cron:run`.
 - **Fields before the timer.** A person who presses Send at once on an empty form must
   be told what's missing, not thanked by the bot timer. (monatemedia.com, November 2026)
 - **A form field's class must not clash with the site's.** `ContactForm` uses

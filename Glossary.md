@@ -329,10 +329,18 @@ A single-use link, valid for 72 hours, that `hammer install`, `user:create` and 
 
 ### Cron
 
-The host's timer that runs a command every minute. Slim Killer uses it as a safety net and for scheduled jobs.
+The host's timer that runs a command every minute. Slim Killer needs one cron line, `hammer cron:run`, which runs each [job](#job) when it is due.
 
 - **Client word:** scheduled task
 - **Not:** scheduler, timer
+
+### Job
+
+One thing `hammer cron:run` does on a timer, such as the heartbeat, the contact form's held messages, or the check for a missed build. Each has a name, how often it runs, its own lock and its own record.
+
+- **Client word:** none (clients never see jobs)
+- **Not:** task, cron job (that is the line in the host's control panel), queue
+- **In code:** `CronJob`, the `cron.jobs` list, `storage/cron/<job>.json`
 
 ### Host
 
@@ -399,7 +407,7 @@ A message waiting to be sent: the circuit breaker is on, or the host couldn't se
 
 ### Send what is due
 
-The command that sends a batch whose time has come, or a held message the host can now send: `php contact.php send-due`. Cron runs it every minute; posting the form also does it.
+The command that sends a batch whose time has come, or a held message the host can now send: `php contact.php send-due`. On Slim Killer, `hammer cron:run` does it every minute; elsewhere a cron line runs it. Posting the form also does it.
 
 - **Not:** flush, process the queue
 - **In code:** `Outbox::sendDue()`
