@@ -16,7 +16,12 @@ ssh -p <port> <user>@<host>
 cd ~
 git clone https://github.com/monatemedia/slim-killer.git
 cd slim-killer
+git checkout v0.1.0
 ```
+
+A website always runs a released version (a tag such as `v0.1.0`), never `main`. The
+newest version and what changed are in the [changelog](https://github.com/monatemedia/slim-killer/blob/main/CHANGELOG.md).
+Git says "detached HEAD" after the checkout: that is expected.
 
 ## 2. Install the dependencies
 
@@ -162,3 +167,23 @@ copy `.env.example` and edit it by hand.
 
 > `APP_NAME` is in place but has not yet been tried on a client site; that happens with
 > the first pilot site.
+
+## Updating Slim Killer
+
+Read the [changelog](https://github.com/monatemedia/slim-killer/blob/main/CHANGELOG.md)
+from the version the website runs up to the new one first. While versions start with `0`,
+a minor version may ask for a change; the changelog says what.
+
+```sh
+cd ~/slim-killer
+git describe --tags            # the version it runs now
+git fetch --tags
+git checkout v0.2.0            # the new version
+composer install --no-dev
+php hammer migrate
+php hammer web:install
+php hammer doctor
+```
+
+To go back, check out the old tag and run the same commands. `migrate` only ever adds
+to the database, so the old version still reads it.
