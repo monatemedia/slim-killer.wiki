@@ -451,6 +451,14 @@ Each finished day added up: how many visitors and events, by page, button, form,
 - **In code:** `VisitLog::addUpBefore()`, the `visit_days` table
 
 
+### Visits page
+
+The page in the control panel that shows what the visit counter counted: `/cp/visits`, from the "Visits" tile on the dashboard.
+
+- **Client word:** Visits
+- **Not:** analytics, stats dashboard, reports
+- **In code:** `VisitsAction`, `templates/cp/visits.twig`
+
 ### Visit report
 
 The email that arrives every morning with yesterday's visits next to the 7-day average.

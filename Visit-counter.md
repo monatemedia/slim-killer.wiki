@@ -87,6 +87,14 @@ Killer sends.
 
 ## Reading the numbers
 
+**In the control panel:** the "Visits" tile on the dashboard opens `/cp/visits`. It
+shows the last 7, 30 or 90 days or 12 months, each number next to the same length of
+time before it ("+12% on the 30 days before"), visitors day by day, where they came
+from, the pages, buttons, forms and devices, and today so far. Anyone who can sign in
+to the panel can see it, so a site needs a panel user (`hammer user:create`).
+
+**On the server:**
+
 ```sh
 php hammer visits              # the last 7 days, up to yesterday
 php hammer visits --days=30
