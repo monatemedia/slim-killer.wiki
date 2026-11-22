@@ -93,8 +93,8 @@ time before it ("+12% on the 30 days before"), visitors day by day, where they c
 from, the pages, buttons, forms and devices, and today so far. Anyone who can sign in
 to the panel can see it, so a site needs a panel user (`hammer user:create`).
 
-**Trying it on a local copy:** `php hammer visits:sample` makes up 400 days of visits
-(`--fresh` deletes the counter's numbers first). It only runs when `APP_URL` ends in
+**Trying it on a local copy:** `php hammer visits:sample` makes up 400 days of visits to
+the pages of the site `CONTENT_DIR` points at (from its last build) (`--fresh` deletes the counter's numbers first). It only runs when `APP_URL` ends in
 `.test` or is `localhost`.
 
 **On the server:**
