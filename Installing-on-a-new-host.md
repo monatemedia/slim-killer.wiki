@@ -16,7 +16,7 @@ ssh -p <port> <user>@<host>
 cd ~
 git clone https://github.com/monatemedia/slim-killer.git
 cd slim-killer
-git checkout v0.1.0
+git checkout v0.1.1
 ```
 
 A website always runs a released version (a tag such as `v0.1.0`), never `main`. The

@@ -33,6 +33,8 @@ Send the link it prints to the person, by whatever channel you trust.
 ## Signing in
 
 1. **Email address and password.** At least 12 characters. A few words in a row works well.
+   A password that has turned up in a data breach is refused, however long it is (see
+   below).
 2. **A six-digit code** from an authenticator app on their phone. Or, without the phone,
    one of their **recovery codes**, typed in the same box.
 
@@ -50,6 +52,21 @@ Two-factor is required for everyone, so the first sign-in sets it up:
 
 The page then shows **eight recovery codes**, once. **Download** saves them as a text
 file. Each signs in once, in place of the six-digit code.
+
+## Passwords found in data breaches
+
+When someone chooses a password from a welcome link, Slim Killer asks
+[Have I Been Pwned](https://haveibeenpwned.com/Passwords) whether it has turned up in a
+data breach. Attackers try those passwords first, so a match is refused with how many
+times it was seen.
+
+The password never leaves the server. Only the first five characters of its SHA-1 hash
+are sent (the "k-anonymity" range API); the service answers with every leaked hash that
+starts the same way, padded to a similar size, and the match is made on the server.
+
+If the service can't be reached (it allows 5 seconds), the check is skipped rather than
+locking anyone out, and `breach_check_skipped` is written to the audit log. The
+12-character rule still applies.
 
 ## Lost phone, forgotten password
 
