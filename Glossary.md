@@ -156,7 +156,7 @@ The definition of a collection's fields, in the client site's `content.config.ts
 
 ### Web address
 
-The last part of a page's address on the site (`/destinations/namibia/`). It comes from the entry's file or folder name. The panel shows it but does not change it: a new address breaks links, so changing it is the developer's job.
+The last part of a page's address on the site (`/destinations/iceland/`). It comes from the entry's file or folder name. The panel shows it but does not change it: a new address breaks links, so changing it is the developer's job.
 
 - **Client word:** Web address
 - **Not:** URL, permalink, slug (to clients)

@@ -1,7 +1,7 @@
 # Astro site rules
 
-> **Status: draft.** Written before milestone 3 and settled while Honey Badger moves to
-> Slim Killer. Rules marked *to settle* are open questions.
+> **Status: draft.** Written before milestone 3 and settled while the first client site moves
+> to Slim Killer. Rules marked *to settle* are open questions.
 
 The rules an Astro site follows **from its first day**, so Slim Killer can be added later
 without rework. The usual order of work is:
