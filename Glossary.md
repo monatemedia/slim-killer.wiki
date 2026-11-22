@@ -412,6 +412,59 @@ The command that sends a batch whose time has come, or a held message the host c
 - **Not:** flush, process the queue
 - **In code:** `Outbox::sendDue()`
 
+## Visit counter
+
+### Visit counter
+
+Slim Killer's own count of what visitors do on a website: pages opened, buttons tapped, forms sent, and where each visit came from. It uses no cookies and no other company. See [[Visit counter]].
+
+- **Client word:** visits, "site statistics" (the switch in the privacy settings)
+- **Not:** analytics (that is Google Analytics), tracking, pixel, page views table
+- **In code:** `SlimKiller\Visits`, `VisitCounter`, `visits.js`, `cp/visit.php`
+
+### Event
+
+One thing the visit counter counted: a page opened, a button tapped, or a form sent.
+
+- **Not:** hit, page view (a page view is one kind of event), action
+- **In code:** `Event`, `EventKind` (`page`, `tap`, `form`), the `visit_events` table
+
+### Visitor code
+
+The short code that ties one visitor's events together for one day. Made from the internet address, the browser and the site, with a secret that is deleted when the day ends. Nobody can be followed from one day to the next, and the internet address is never kept.
+
+- **Not:** visitor ID, fingerprint, cookie, session
+- **In code:** `VisitorCodes`, the `visitor_secrets` table
+
+### Source
+
+Where a visit came from: a campaign's tags (`utm_source`), a Google Ads click, the website that sent the visitor (Google search, Facebook, another site), or "direct". Every event in a visit takes the source of the visit's first event.
+
+- **Not:** channel, referrer (the referrer is one way to find the source)
+- **In code:** `source`, `medium`, `campaign`
+
+### Daily totals
+
+Each finished day added up: how many visitors and events, by page, button, form, source and device. Always kept for good, even on a site that deletes its single events after a time (`VISIT_EVENTS_MONTHS`).
+
+- **Not:** rollup, aggregates (in the domain sense), summary table
+- **In code:** `VisitLog::addUpBefore()`, the `visit_days` table
+
+
+### Visit report
+
+The email that arrives every morning with yesterday's visits next to the 7-day average.
+
+- **Not:** digest, analytics email, stats
+- **In code:** `VisitReport`, `VisitReportJob`, `VISIT_REPORT_TO`
+
+### Email layout
+
+The one look every email from Slim Killer shares: `templates/mail/layout.html.twig` and its plain-text twin. A new email fills in its "content" and "why" blocks.
+
+- **Not:** email template (that is one email's own file), theme
+- **In code:** `LetterWriter`, `Letter`, `Mailer`
+
 ## Building the code
 
 ### Aggregate

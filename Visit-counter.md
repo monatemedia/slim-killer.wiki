@@ -1,0 +1,105 @@
+# Visit counter
+
+Every Slim Killer website can count its own visits: which pages people open, which
+buttons they tap, which forms they send, and where they came from. It needs no cookies,
+no consent card and no other company. The numbers stay in the site's own database.
+
+> It is built to need no consent in the markets we sell to. Since 5 February 2026 the
+> UK's Data (Use and Access) Act allows statistics like these without consent, as long
+> as visitors can say no; South Africa, Australia, New Zealand and the US have no
+> cookie-consent rule for first-party counts. France's rules allow it too, with one more
+> condition: single events kept for at most 25 months (`VISIT_EVENTS_MONTHS=25`).
+> Google Analytics, if a site uses it too, still sits behind the cookie card.
+
+## Switching it on for a site
+
+1. Run `php hammer migrate` and `php hammer web:install` on the host (after updating
+   Slim Killer). `web:install` writes `cp/visit.php` into the web root.
+2. Set `TIMEZONE` in `.env`, for example `Africa/Johannesburg`, so a day starts at the
+   business's midnight.
+3. Add the script to every page of the Astro site, before `</body>`:
+
+   ```html
+   <script src="/cp/assets/visits.js" defer></script>
+   ```
+
+4. Add a "Site statistics" switch to the site's privacy settings. When the visitor
+   switches it off, save `{ "choices": { "statistics": false } }` in localStorage
+   under `privacy-choices`, and the script stops counting.
+5. Say so in the site's privacy policy (see "What to tell visitors" below).
+
+Cron does the rest: `hammer cron:run` runs the `visits` job every hour.
+
+## What it counts
+
+| Event | When | Label |
+|---|---|---|
+| `page` | A page opens | |
+| `tap` | A tap on a WhatsApp, email or phone link | `WhatsApp: ` and the button's words |
+| `tap` | A tap on anything marked `data-count="Name"` | `Name` |
+| `form` | The page fires a `form-sent` event (the contact form does) | the form's name |
+
+Each event also records the page's path (never its query), the kind of device (phone,
+tablet, computer) and the visit's [[source|Glossary#source]]:
+
+1. Campaign tags in the address (`utm_source`, `utm_medium`, `utm_campaign`).
+2. A Google Ads click (`gclid` in the address): `google / cpc`.
+3. The website the visitor came from: search engines (`google / search`), social sites
+   (`facebook / social`), or any other website (`example.com / referral`).
+4. Otherwise `direct`.
+
+A second page, a tap or a form takes the source of the visitor's first event that day.
+
+## What it never counts
+
+- Browsers that send Do Not Track or Global Privacy Control.
+- Visitors who switched "Site statistics" off.
+- Robots: search engines, link previews, scripts, and anything without a browser
+  description.
+- Anything sent from another website.
+
+## What it keeps, and for how long
+
+| What | Kept |
+|---|---|
+| Single events, with a [[visitor code|Glossary#visitor-code]] | For good, or `VISIT_EVENTS_MONTHS` months if the site sets it (25 for France) |
+| [[Daily totals|Glossary#daily-totals]], with no visitor codes | For good, always |
+| Each day's secret | Until the day ends |
+| Internet addresses | Never |
+
+Because the secret is deleted at midnight, a visitor who comes back tomorrow gets a new
+code. So "visitors" over a week means visitors added up day by day.
+
+## The daily email
+
+Every morning after 06:00 (site time), cron emails yesterday's numbers next to the
+average of the 7 days before, with where visitors came from, the pages, the buttons
+tapped, the forms sent and the devices. Set two lines in `.env`:
+
+```sh
+MAIL_FROM="website@example.com"       # a mailbox on the website's own domain
+VISIT_REPORT_TO="owner@example.com"
+```
+
+Each day's report goes once. If the host refuses it, cron tries again an hour later.
+It is written from the [[email layout|Glossary#email-layout]], like every email Slim
+Killer sends.
+
+## Reading the numbers
+
+```sh
+php hammer visits              # the last 7 days, up to yesterday
+php hammer visits --days=30
+```
+
+Today is added up after midnight, so the report always ends yesterday.
+
+## What to tell visitors
+
+A line for the privacy policy, to adapt:
+
+> This website counts its own visits: the pages opened, the buttons tapped and the forms
+> sent, where the visit came from, and the kind of device. It uses no cookies and keeps
+> no internet addresses, and nobody can be recognised from one day to the next. The
+> counts stay on this website's own server. To switch it off, open "Privacy settings" at
+> the foot of any page. Browsers that ask not to be tracked are never counted.

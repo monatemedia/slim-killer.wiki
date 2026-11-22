@@ -7,6 +7,7 @@
 - [[hammer doctor]]
 - [[Users and sign in]]
 - [[Contact form]]
+- [[Visit counter]]
 
 **How we build**
 

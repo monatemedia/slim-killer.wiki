@@ -154,6 +154,10 @@ copy `.env.example` and edit it by hand.
 | `GITHUB_CONTENT_FOLDER` | The folder in the repository that holds the content. | `content` |
 | `WEB_ROOT` | The folder the website is served from. | `~/domains/example.com/public_html` |
 | `HIDE_FROM_SEARCH` | `true` on a test copy (a staging address): asks search engines not to list the website. Run `web:install` again after changing it. Leave empty on the real site. | `true` |
+| `MAIL_FROM` | The mailbox Slim Killer sends email from. It must be on the website's own domain, or the host may refuse it. | `website@example.com` |
+| `VISIT_REPORT_TO` | Who gets the [[visit report|Visit-counter#the-daily-email]] every morning. Empty: no report. | `owner@example.com` |
+| `VISIT_EVENTS_MONTHS` | How many months the visit counter keeps single events. Empty keeps them for good; the daily totals are always kept. Set `25` for a site that must follow France's rules. | |
+| `TIMEZONE` | The business's time zone. The [[visit counter|Visit-counter]]'s days start at midnight here. Empty means UTC. | `Africa/Johannesburg` |
 | `WEBHOOK_SECRET` | Signs "a build is ready". The same value as the repository's `SLIM_KILLER_WEBHOOK_SECRET`. Empty turns the webhook off; cron still publishes. | |
 
 > `APP_NAME` is in place but has not yet been tried on a client site; that happens with
