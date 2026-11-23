@@ -8,6 +8,7 @@
 - [[Users and sign in]]
 - [[Contact form]]
 - [[Visit counter]]
+- [[Website bar]]
 
 **How we build**
 

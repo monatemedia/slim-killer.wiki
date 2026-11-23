@@ -325,6 +325,22 @@ A single-use link, valid for 72 hours, that `hammer install`, `user:create` and 
 - **Not:** invite, invitation, activation link
 - **In code:** `WelcomeLinks`, the `/cp/welcome` address
 
+### Preferences
+
+A person's own choices in the control panel, at `/cp/preferences`. For now: whether they see the website bar.
+
+- **Client word:** preferences
+- **Not:** settings (those are the site's, in `.env`), profile, options
+- **In code:** `PreferencesAction`, `templates/cp/preferences.twig`
+
+### Website bar
+
+The small button in the bottom-right corner of the website, for people signed in to the control panel: Edit this page, Control panel, Visits, Hide this bar. Visitors never see it, and signed-in browsers aren't counted. See [[Website bar]].
+
+- **Client word:** the website bar, "the button on your website"
+- **Not:** admin bar, toolbar, editor bar (in text; `editor-bar.js` in code)
+- **In code:** `editor-bar.js`, `editor-bar.css`, `MeAction` (`/cp/me`), `WebsiteBar`, the `slim-killer-editor` marker
+
 ## Hosting and tools
 
 ### Cron

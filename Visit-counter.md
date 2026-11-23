@@ -57,6 +57,8 @@ A second page, a tap or a form takes the source of the visitor's first event tha
 - Robots: search engines, link previews, scripts, and anything without a browser
   description.
 - Anything sent from another website.
+- Browsers signed in to the control panel, and browsers set to "Don't count this
+  browser" on the Visits page. See [[Website bar]].
 
 ## What it keeps, and for how long
 
