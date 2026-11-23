@@ -16,7 +16,7 @@ ssh -p <port> <user>@<host>
 cd ~
 git clone https://github.com/monatemedia/slim-killer.git
 cd slim-killer
-git checkout v0.2.0
+git checkout v0.2.1
 ```
 
 A website always runs a released version (a tag such as `v0.1.0`), never `main`. The
@@ -184,6 +184,12 @@ php hammer migrate
 php hammer web:install
 php hammer doctor
 ```
+
+If the host has a CDN (Hostinger's is on by default), flush its cache after updating, in
+the hosting control panel. From `v0.2.1` the website's own scripts (`visits.js`, the
+website bar) are only kept for five minutes, so this matters less; before that, the CDN
+and browsers could keep an old copy for a week. Someone signed in who still sees the old
+behaviour can press Ctrl+F5 on the website.
 
 To go back, check out the old tag and run the same commands. `migrate` only ever adds
 to the database, so the old version still reads it.
