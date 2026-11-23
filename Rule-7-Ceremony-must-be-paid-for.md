@@ -19,7 +19,7 @@ adds indirection.
 | Content editing (forms over Markdown files) | **No.** Schema in, file out. |
 | Users and sign-in | **Lightly.** [`src/Auth/Role.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Auth/Role.php) and [`src/Auth/EmailAddress.php`](https://github.com/monatemedia/slim-killer/blob/main/src/Auth/EmailAddress.php), no aggregates. |
 | The publish pipeline (releases, switching, rollback) | **Yes**, when it is built: a release must not go live before it is checked. |
-| Edge Storefront (orders, stock, payments) | **Yes.** Money, stock and the law. |
+| Catalogue mode (products and enquiries) | **No.** A product is content: a page with photos. Card payments go to Shopify. |
 
 The full table is in [`BUILD_PHILOSOPHY.md`](https://github.com/monatemedia/slim-killer/blob/main/BUILD_PHILOSOPHY.md).
 

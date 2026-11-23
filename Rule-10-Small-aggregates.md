@@ -13,8 +13,7 @@ changed a second apart, would the business be harmed?" If not, they are separate
 ## Where it shows in Slim Killer
 
 Not in the code yet. The first aggregates come with the publish pipeline (a release and
-its checks) and with Edge Storefront (an order and its lines; stock on its own, linked by
-product ID). This page will show them when they exist.
+its checks). This page will show them when they exist.
 
 ## When not to apply it
 

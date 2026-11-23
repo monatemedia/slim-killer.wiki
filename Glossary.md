@@ -61,7 +61,7 @@ The product: Astro websites that clients edit in a small PHP control panel, on o
 
 ### Tier
 
-The three ways Slim Killer is sold: Edge Static (no control panel), Edge Blog (control panel) and Edge Storefront (control panel and a shop).
+The ways Slim Killer is sold: Edge Static (no control panel) and Edge Blog (control panel). Catalogue mode (products and enquiries, for dealerships, property and tours) is a way of running either, not a tier. Card payments go to Shopify, never Slim Killer.
 
 ## Content
 
@@ -513,7 +513,7 @@ The object that builds every other object and hands each one what it needs (PHP-
 
 ### Domain
 
-The part of the code that holds business rules. In Slim Killer, mostly the publish pipeline and the shop. See [[Rule 7|Rule-7-Ceremony-must-be-paid-for]].
+The part of the code that holds business rules. In Slim Killer, mostly the publish pipeline and sign-in. See [[Rule 7|Rule-7-Ceremony-must-be-paid-for]].
 
 - **Not:** business logic layer, model layer
 
