@@ -16,7 +16,7 @@ ssh -p <port> <user>@<host>
 cd ~
 git clone https://github.com/monatemedia/slim-killer.git
 cd slim-killer
-git checkout v0.1.1
+git checkout v0.2.0
 ```
 
 A website always runs a released version (a tag such as `v0.1.0`), never `main`. The
@@ -178,7 +178,7 @@ a minor version may ask for a change; the changelog says what.
 cd ~/slim-killer
 git describe --tags            # the version it runs now
 git fetch --tags
-git checkout v0.2.0            # the new version
+git checkout v0.3.0            # the new version
 composer install --no-dev
 php hammer migrate
 php hammer web:install
