@@ -15,6 +15,7 @@
 - [[Build philosophy]]
 - [[Slim Killer rules]]
 - [[Astro site rules]]
+- [[Not looking AI-made]]
 - [[Field names and building blocks]]
 - [[Glossary]]
 - [[Writing for clients]]
