@@ -1,0 +1,113 @@
+# Starting a client project
+
+The order we work in, from the first conversation to a live website the client looks
+after. Each step says what to do and how you know it's done. Tick them off in your own
+project notes; client names and details never go in this wiki or the repository.
+
+## 1. The client opens a new Gmail account, themselves
+
+Before any work starts, ask the client to open a **new Gmail account for their
+business**, on **their own phone or computer**, with **their own phone number** for
+recovery. Then they share the sign-in details with you, the way you agreed.
+
+Why the client, and not you:
+
+- **Google limits new accounts per device and per phone number.** It looks at the
+  device and number an account was made with. Make accounts for several clients from
+  your own phone and Google starts refusing new ones, or asks for phone checks your
+  number has used up.
+- **The account belongs to the business.** Its recovery phone is theirs, so they never
+  lose it if you part ways, and nobody can say you kept their Google account.
+- **One account holds everything Google** for the website: Business Profile, Analytics,
+  Search Console, the Google Cloud app for backups, and the Google Drive the backups go
+  to.
+
+Ask them to leave two-step verification off for now. You'll sign in often while you
+set things up, and every code would go to their phone. They switch it on at handover
+(step 7).
+
+**Done when:** you can sign in to the new account, and it has the client's phone for
+recovery.
+
+## 2. The website, on your own computer
+
+1. Make the site's repository from the Astro starter, and point your local Slim Killer at
+   its content (`CONTENT_DIR`, `SCHEMA_DIR`, `LOCAL_WEBSITE=1`).
+2. Ask about the design brief at the start ([[Not looking AI-made]]). It's on unless you
+   opt out.
+3. Build the pages, the collections and the contact form ([[Contact form]]).
+
+**Done when:** the site builds with no errors and no warnings, and every page can be
+edited from the local control panel.
+
+## 3. The domain, the host and email
+
+1. Choose the host ([[Choosing a host]]) and run [[hammer doctor]] on it before anything
+   else.
+2. DNS: point the domain at the host; set SPF and a DMARC record (start with `p=none`);
+   remove records nothing uses.
+3. Make the mailbox the website sends from, on the site's own domain, for example
+   `website@example.com` (`MAIL_FROM`).
+
+**Done when:** `hammer doctor` passes on the host, and the domain answers over HTTPS.
+
+## 4. Staging: show the client
+
+1. Install Slim Killer on the host ([[Installing on a new host]]) with
+   `HIDE_FROM_SEARCH="true"`, so search engines don't list a site that isn't finished.
+2. Give the client a control panel account (a welcome link; never type a password for
+   them). Show them how to edit a page from their phone.
+3. Go through the agreed review rounds. Keep each round's changes in one list.
+
+**Done when:** the client accepts the site in writing (an email or WhatsApp is enough).
+
+## 5. Google, in the client's account
+
+Signed in as the client's Gmail:
+
+1. **Google Business Profile:** claim or create it, with the same name, address and phone
+   as the website.
+2. **Google Analytics (GA4)**, if the site uses it: a property, its measurement ID in the
+   site, behind the cookie card. Mark the contact form as a key event.
+3. **Search Console:** add the domain (DNS check), and submit the sitemap after launch.
+4. **Google Cloud, for backups:** the Desktop app and its keys ([[Backups]]).
+
+Bing Webmaster Tools can import everything from Search Console in one step.
+
+## 6. Going live (production)
+
+1. Remove `HIDE_FROM_SEARCH` (or set it empty), and run `hammer web:install` again.
+2. Set `TIMEZONE`, `MAIL_FROM` and `VISIT_REPORT_TO`.
+3. Backups: `hammer backup:connect`, then `hammer backup:key`. **Save the key in your
+   password manager** under the client's website. Then `hammer backup` and
+   `hammer backup:check`.
+4. Redirect the old website's addresses to the new pages, if there was one.
+5. Flush the host's CDN.
+
+Then check, in this order:
+
+- [ ] `hammer doctor`: everything passes, backups included.
+- [ ] The website opens on one address only (`www` moves to the bare domain, or the
+      other way round).
+- [ ] Send the contact form once: it arrives, and not in spam.
+- [ ] Edit a page from a phone, and see it live within a few minutes.
+- [ ] The next morning: the visit report arrives, and cron's backup is on Google Drive.
+- [ ] Search Console: the sitemap is submitted and read.
+
+## 7. Handing over
+
+1. The client turns on **two-step verification on their Gmail account**, now that the
+   setup is done. Sign in once more with them afterwards, so you know how you'll get a
+   code from them when you need one (WhatsApp is usually quickest).
+2. The client signs in to the control panel with their own account, sets up two-factor
+   and **keeps their recovery codes** somewhere safe.
+3. Give them one page in their own words: how to edit, who to call, what the morning
+   email means ([[Writing for clients]]).
+4. Note in your project notes where everything is: the host, the repository, the Gmail
+   account, and which password manager entry holds the backup key.
+
+## 8. After launch
+
+- After a week: a short report to the client (visits, enquiries, anything fixed).
+- When Slim Killer has a new release: update ([[Installing on a new host]], "Updating Slim Killer"),
+  and flush the CDN.

@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Host requirements]]
+- [[Starting a client project]]
 - [[Choosing a host]]
 - [[Installing on a new host]]
 - [[hammer doctor]]
@@ -9,6 +10,7 @@
 - [[Contact form]]
 - [[Visit counter]]
 - [[Website bar]]
+- [[Backups]]
 
 **How we build**
 
