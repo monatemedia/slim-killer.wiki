@@ -46,9 +46,10 @@ edited from the local control panel.
    else.
 2. DNS: point the domain at the host; set SPF and a DMARC record (start with `p=none`);
    remove records nothing uses.
-3. Make the mailbox the website sends from, on the site's own domain, for example
-   `website@example.com` (`MAIL_FROM`), and set Slim Killer to send through it
-   ([[Email]]). Its password goes in `.env` and your password manager.
+3. Make the mailbox the website will send from, on the site's own domain, for example
+   `website@example.com`, with the mail provider's DNS records (MX, its SPF include and
+   DKIM). Save its password in your password manager. Slim Killer doesn't send through
+   it yet: that's at go-live (step 6).
 
 **Done when:** `hammer doctor` passes on the host, and the domain answers over HTTPS.
 
@@ -59,6 +60,11 @@ edited from the local control panel.
 2. Give the client a control panel account (a welcome link; never type a password for
    them). Show them how to edit a page from their phone.
 3. Go through the agreed review rounds. Keep each round's changes in one list.
+4. **Email stays off on staging.** Leave `MAIL_FROM`, `VISIT_REPORT_TO`, `ALERTS_TO` and
+   the `SMTP_` settings empty, so a test copy never emails the client. Welcome links don't
+   need email: `hammer` prints them. To look at the email templates, set the `SMTP_`
+   settings and send to yourself only (`VISIT_REPORT_TO` and `ALERTS_TO` your address),
+   then `hammer alerts:test`.
 
 **Done when:** the client accepts the site in writing (an email or WhatsApp is enough).
 
@@ -78,18 +84,22 @@ Bing Webmaster Tools can import everything from Search Console in one step.
 ## 6. Going live (production)
 
 1. Remove `HIDE_FROM_SEARCH` (or set it empty), and run `hammer web:install` again.
-2. Set `TIMEZONE`, `MAIL_FROM` and `VISIT_REPORT_TO`, and `ALERTS_TO` to your own
-   address, so you hear when something stops working ([[Alerts]]). Run
-   `hammer alerts:test`.
-3. Backups: `hammer backup:connect`, then `hammer backup:key`. **Save the key in your
+2. Set `TIMEZONE`, so the site's day starts at the business's midnight.
+3. **Email** ([[Email]]): `MAIL_FROM` (the mailbox from step 3), and `SMTP_HOST`,
+   `SMTP_PORT` and `SMTP_PASSWORD` so it sends through that mailbox. `VISIT_REPORT_TO` is
+   the client; `ALERTS_TO` is you, so you hear when something stops working
+   ([[Alerts]]). Run `hammer alerts:test`, and in the email's details check for
+   `dkim=pass` and `dmarc=pass`.
+4. Backups: `hammer backup:connect`, then `hammer backup:key`. **Save the key in your
    password manager** under the client's website. Then `hammer backup` and
    `hammer backup:check`.
-4. Redirect the old website's addresses to the new pages, if there was one.
-5. Flush the host's CDN.
+5. Redirect the old website's addresses to the new pages, if there was one.
+6. Flush the host's CDN.
 
 Then check, in this order:
 
-- [ ] `hammer doctor`: everything passes, backups included.
+- [ ] `hammer doctor`: everything passes, backups and email included ("Email goes through
+      …").
 - [ ] The website opens on one address only (`www` moves to the bare domain, or the
       other way round).
 - [ ] Send the contact form once: it arrives, and not in spam.
@@ -112,5 +122,8 @@ Then check, in this order:
 ## 8. After launch
 
 - After a week: a short report to the client (visits, enquiries, anything fixed).
+- After a week of DMARC reports in which everything from the domain passes (the
+  website's emails, the contact form, the client's own mailbox), move DMARC from
+  `p=none` to `p=quarantine` ([[Email]]).
 - When Slim Killer has a new release: update ([[Installing on a new host]], "Updating Slim Killer"),
   and flush the CDN.
