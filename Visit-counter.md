@@ -38,6 +38,14 @@ Cron does the rest: `hammer cron:run` runs the `visits` job every hour.
 | `tap` | A tap on a WhatsApp, email or phone link | `WhatsApp: ` and the button's words |
 | `tap` | A tap on anything marked `data-count="Name"` | `Name` |
 | `form` | The page fires a `form-sent` event (the contact form does) | the form's name |
+| `missing` | The site's 404 page opens: an address that doesn't exist | where the link was: a page of this site, another site's address, or nothing when typed |
+
+**Pages not found** show broken links and old addresses: after a move from WordPress,
+old posts still found by Google or shared on Facebook. Each one is listed with where
+its link was, like "/old-prices/ (from /services/)": fix that link, or add the old
+address to the site's redirects. Only browsers that run the script are counted, so the
+robots trying `/wp-login.php` mostly stay out. `cp/not-found.php` marks the 404 page for
+the script, so the 404 page needs the script like every other page.
 
 Each event also records the page's path (never its query), the kind of device (phone,
 tablet, computer) and the visit's [[source|Glossary#source]]:
@@ -75,8 +83,8 @@ code. So "visitors" over a week means visitors added up day by day.
 ## The daily email
 
 Every morning after 06:00 (site time), cron emails yesterday's numbers next to the
-average of the 7 days before, with where visitors came from, the pages, the buttons
-tapped, the forms sent and the devices. Set two lines in `.env`:
+average of the 7 days before, with where visitors came from, the pages, the pages not
+found, the buttons tapped, the forms sent and the devices. Set two lines in `.env`:
 
 ```sh
 MAIL_FROM="website@example.com"       # a mailbox on the website's own domain
@@ -92,7 +100,7 @@ Killer sends.
 **In the control panel:** the "Visits" tile on the dashboard opens `/cp/visits`. It
 shows the last 7, 30 or 90 days or 12 months, each number next to the same length of
 time before it ("+12% on the 30 days before"), visitors day by day, where they came
-from, the pages, buttons, forms and devices, and today so far. Anyone who can sign in
+from, the pages, pages not found, buttons, forms and devices, and today so far. Anyone who can sign in
 to the panel can see it, so a site needs a panel user (`hammer user:create`).
 
 **Trying it on a local copy:** `php hammer visits:sample` makes up 400 days of visits to
