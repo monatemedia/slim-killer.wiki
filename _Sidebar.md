@@ -12,6 +12,7 @@
 - [[Website bar]]
 - [[Backups]]
 - [[Alerts]]
+- [[Email]]
 
 **How we build**
 

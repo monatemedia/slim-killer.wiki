@@ -47,7 +47,8 @@ edited from the local control panel.
 2. DNS: point the domain at the host; set SPF and a DMARC record (start with `p=none`);
    remove records nothing uses.
 3. Make the mailbox the website sends from, on the site's own domain, for example
-   `website@example.com` (`MAIL_FROM`).
+   `website@example.com` (`MAIL_FROM`), and set Slim Killer to send through it
+   ([[Email]]). Its password goes in `.env` and your password manager.
 
 **Done when:** `hammer doctor` passes on the host, and the domain answers over HTTPS.
 
