@@ -1,7 +1,9 @@
 # Website bar
 
 While someone is signed in to the control panel, a small button sits in the
-bottom-right corner of their website. Tapped, it opens to:
+bottom-right corner of their website: just above the site's own floating button, if it
+has one marked `data-website-bar-above` (like a round WhatsApp button). Tapped, it opens
+to:
 
 - **Edit this page**: straight to the page's form in the control panel. Pages that
   aren't edited in the panel say so instead.
