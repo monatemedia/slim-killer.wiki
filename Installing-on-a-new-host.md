@@ -184,6 +184,10 @@ copy `.env.example` and edit it by hand.
 
 ## Updating Slim Killer
 
+You'll hear when there's something to update: from `v0.9.0`, `hammer doctor` warns "Slim
+Killer v0.9.0 is out", and the dashboard shows administrators the same. Cron asks GitHub
+once a day.
+
 Read the [changelog](https://github.com/monatemedia/slim-killer/blob/main/CHANGELOG.md)
 from the version the website runs up to the new one first. While versions start with `0`,
 a minor version may ask for a change; the changelog says what.

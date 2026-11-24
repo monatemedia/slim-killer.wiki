@@ -130,5 +130,5 @@ Then check, in this order:
 - After a week of DMARC reports in which everything from the domain passes (the
   website's emails, the contact form, the client's own mailbox), move DMARC from
   `p=none` to `p=quarantine` ([[Email]]).
-- When Slim Killer has a new release: update ([[Installing on a new host]], "Updating Slim Killer"),
+- When the dashboard or the doctor says a new Slim Killer is out: update ([[Installing on a new host]], "Updating Slim Killer"),
   and flush the CDN.
