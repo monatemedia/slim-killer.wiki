@@ -55,7 +55,9 @@ source ~/.bashrc
 ```
 
 It writes `~/bin/hammer`, a three-line script that runs Slim Killer with the PHP you
-started it with, and adds `~/bin` to the PATH in `~/.bashrc` (one marked line). From now
+started it with, and adds `~/bin` to the PATH (one marked line) in `~/.bashrc` and in
+the file an SSH sign-in reads (`~/.bash_profile`, or `~/.profile` on hosts without one), so
+it still works the next time you sign in. From now
 on it's just `hammer doctor`, and every hint Slim Killer prints says it that way too. Run
 `hammer shortcut` again if the host's PHP changes. Cron keeps its own full line (step 5).
 
