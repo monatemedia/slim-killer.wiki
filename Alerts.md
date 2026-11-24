@@ -39,6 +39,18 @@ php hammer alerts:test
 
 It sends a test alert. Check that it arrives, and not in spam.
 
+## When the mailbox itself fails
+
+Alerts go through the site's mailbox (SMTP, [[Email]]) like everything else. If that
+fails (a changed password, a suspended mailbox, the mail server down), an alert isn't
+lost with it: Slim Killer sends it again through the host's own mail, and the alert
+starts with a note that email through the mailbox isn't working, and why. Until that's
+fixed the visit report and the contact form can't send either, so fix it first: check
+`SMTP_PASSWORD` in `.env` and the mailbox, then `hammer alerts:test`.
+
+The host's mail passes DMARC as long as the domain's SPF record includes the host (it
+does on Hostinger), so the note usually reaches the inbox.
+
 ## In hammer doctor
 
 - **Alerts: PASS** says where alerts go, and that nothing has stopped working.
