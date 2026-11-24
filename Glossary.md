@@ -290,7 +290,7 @@ One of eight single-use codes shown once when two-factor is set up. Signs in onc
 
 ### Setup link
 
-A private link to the setup page, printed by `hammer doctor`. Works for one hour.
+A private link to the setup page, printed by `hammer setup:link`. Works for one hour.
 
 - **In code:** `SetupLink`
 

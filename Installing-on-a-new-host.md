@@ -75,7 +75,7 @@ Every **FAIL** line comes with a hint. **WARN** lines mean Slim Killer works, wi
 limitation or an accepted alternative (see [[Host requirements]]). When the last line
 says "Ready for Slim Killer", the host is ready.
 
-The doctor also ends with a private link to the **setup page**, which shows the same
+`php hammer setup:link` gives a private link to the **setup page**, which shows the same
 report in a browser (see [[hammer doctor#the-setup-page]]).
 
 ## 7. Install

@@ -56,9 +56,11 @@ an old PHP.
 
 ## The setup page
 
-Every run of the doctor saves its report and ends with a private link:
+Every run of the doctor saves its report. To see it in a browser, ask for a private link:
 
 ```
+php hammer setup:link
+
 Setup page (private, works for one hour):
   https://example.com/cp/setup?token=68f6c7df…
 ```
@@ -67,12 +69,13 @@ The page shows the website's own PHP, checked live each time you open it, follow
 doctor's saved report for everything only the server can check (cron, the PHP for cron,
 outgoing connections), with how long ago the doctor ran.
 
-- The link works for **one hour**, and each run of the doctor replaces the last link.
+- The link works for **one hour**, and each new link replaces the last. The doctor
+  doesn't hand one out itself, so a routine check leaves no live link behind.
 - Only someone who can run `hammer` on the server can get one; only a hash of it is stored.
 - Without a valid link, `/cp/setup` shows only "This setup link has expired".
 - The address is never sent on to other sites: the control panel sends no referrer.
 
-Without `--url`, the link uses `APP_URL` from `.env`, or prints just the path to add to
+Without `--url` (`setup:link --url=…`), the link uses `APP_URL` from `.env`, or prints just the path to add to
 your website's address.
 
 ## Adding your own checks

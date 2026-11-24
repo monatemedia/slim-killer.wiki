@@ -21,6 +21,32 @@ audit log and the visit counter's numbers. Slim Killer backs that up every day.
 If a backup doesn't reach Google Drive, cron sends the same one again the next hour.
 `hammer doctor` warns when backups stop, or when they stay on the server only.
 
+## Do you need them?
+
+Backups are on by default, and we recommend them. But no page depends on them: the
+website can always be rebuilt without the database.
+
+**What's safe without a backup:** every page, every photo and every change ever saved
+(they're in the site's GitHub repository), the built website (its `dist` branch), and
+Slim Killer itself (a tagged release). A new host is set up from those alone.
+
+**What's in the database, and lost without a backup:**
+
+- **The people who sign in to the panel**, with their passwords and two-factor. After a
+  rebuild, `hammer install` makes the owner's account again, and everyone else gets a
+  new welcome link.
+- **The visit history:** the Visits page and the morning reports start over.
+- **The audit log** (who signed in, what changed in the panel, from where).
+
+If that's an acceptable loss for a site, turn backups off in `.env`:
+
+```
+BACKUPS="off"
+```
+
+Cron then makes none, and `hammer doctor` shows an INFO line saying what's at stake,
+instead of a warning. Remove the line, or leave it empty, to turn them on again.
+
 ## Setting it up for a client
 
 Use the Gmail account the client opened for their services. The backups belong to the
@@ -34,10 +60,15 @@ client, in their own Drive.
 3. **Google Auth Platform** (OAuth consent screen): give the app a name ("Acme
    website"), the client's Gmail as the support and contact email, and **External** as
    the audience.
-4. **Audience: choose Publish app**, so it says **In production**. This step matters: an
+4. **Branding:** add the website's address as the **App home page**, its privacy page as
+   the **Privacy policy link**, and the bare domain under **Authorised domains**. Leave
+   the logo empty: a logo makes Google review the app first. Save.
+5. **Audience: choose Publish app**, so it says **In production**. Until Branding is
+   complete the button is greyed out. Google's dialog mentions verification: an app
+   that asks only for `drive.file` doesn't need it, so confirm. This step matters: an
    app left in **Testing** has its connection expire after 7 days, and backups stop
    reaching Drive. `drive.file` needs no review by Google to publish.
-5. **Clients, Create client:** type **Desktop app**, any name. Copy the **Client ID** and
+6. **Clients, Create client:** type **Desktop app**, any name. Copy the **Client ID** and
    **Client secret**.
 
 ### 2. On the host
@@ -54,12 +85,22 @@ client, in their own Drive.
 3. Open the link in a browser **signed in to the client's Gmail**, and choose **Allow**.
    If Google warns that it hasn't verified the app, it's the client's own app: choose
    Advanced, then continue.
-4. The browser then fails to load a page at `127.0.0.1`. That's expected. Copy the whole
-   address from the address bar, and within a few minutes run:
+4. The browser then fails to load a page at `127.0.0.1` ("Unable to connect"). That's
+   expected.
+
+   > **IMPORTANT: copy the address the browser landed on, not the link you opened.**
+   > After you choose Continue, the address bar changes to one starting
+   > `http://127.0.0.1:53682/?state=…`, with `code=` in it. That's the one. Click in the
+   > address bar, press Ctrl+A, then Ctrl+C.
+
+   Within a few minutes, run this with that address between the single quotes:
 
    ```
-   php hammer backup:connect --code="<the address>"
+   php hammer backup:connect --code='http://127.0.0.1:53682/?state=…'
    ```
+
+   It says "Connected." The code works once: if it fails, run `php hammer backup:connect`
+   again for a new link.
 
 5. Run `php hammer backup:key`. It adds `BACKUP_KEY` to `.env` and shows it once.
    **Save it in your password manager**, under the client's website, before anything
