@@ -77,7 +77,9 @@ Bing Webmaster Tools can import everything from Search Console in one step.
 ## 6. Going live (production)
 
 1. Remove `HIDE_FROM_SEARCH` (or set it empty), and run `hammer web:install` again.
-2. Set `TIMEZONE`, `MAIL_FROM` and `VISIT_REPORT_TO`.
+2. Set `TIMEZONE`, `MAIL_FROM` and `VISIT_REPORT_TO`, and `ALERTS_TO` to your own
+   address, so you hear when something stops working ([[Alerts]]). Run
+   `hammer alerts:test`.
 3. Backups: `hammer backup:connect`, then `hammer backup:key`. **Save the key in your
    password manager** under the client's website. Then `hammer backup` and
    `hammer backup:check`.

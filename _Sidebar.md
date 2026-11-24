@@ -11,6 +11,7 @@
 - [[Visit counter]]
 - [[Website bar]]
 - [[Backups]]
+- [[Alerts]]
 
 **How we build**
 
