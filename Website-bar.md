@@ -63,14 +63,15 @@ On Herd, `https://slim-killer.test` shows Slim Killer's cover page, not a websit
 "Web address" links land there and no bar appears. To make it behave like a client's
 host, with the website at the root and the panel at `/cp`:
 
-1. In `.env`, set `LOCAL_WEBSITE=1`, with `APP_URL` ending in `.test` and `CONTENT_DIR`
+1. In `.env`, set `APP_ENV="local"`, with `APP_URL` ending in `.test` and `CONTENT_DIR`
    pointing at a site whose pages load `visits.js`.
 2. Build that site, with its panel files (`npm run build:panel`, or `npm run build`
    followed by `node tools/export-addresses.mjs` and `node tools/export-previews.mjs`
    from the site's repository).
 3. Open the dashboard once, then the website.
 
-The cover page comes back when `LOCAL_WEBSITE` is empty.
+The cover page comes back with any other `APP_ENV`. On staging, the bar's menu says
+"Staging: a test copy, hidden from search engines."
 
 ## Privacy
 

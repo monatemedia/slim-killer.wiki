@@ -32,7 +32,9 @@ recovery.
 ## 2. The website, on your own computer
 
 1. Make the site's repository from the Astro starter, and point your local Slim Killer at
-   its content (`CONTENT_DIR`, `SCHEMA_DIR`, `LOCAL_WEBSITE=1`).
+   its content (`CONTENT_DIR`, `SCHEMA_DIR`), with `APP_ENV="local"`: the built site
+   at the root of your `.test` address, and email saved to `storage/mail` to look at,
+   not sent.
 2. Ask about the design brief at the start ([[Not looking AI-made]]). It's on unless you
    opt out.
 3. Build the pages, the collections and the contact form ([[Contact form]]).
@@ -56,7 +58,9 @@ edited from the local control panel.
 ## 4. Staging: show the client
 
 1. Install Slim Killer on the host ([[Installing on a new host]]) with
-   `HIDE_FROM_SEARCH="true"`, so search engines don't list a site that isn't finished.
+   `APP_ENV="staging"`: search engines are asked not to list a site that isn't
+   finished, the panel and the website bar say "Staging", and the doctor warns rather
+   than fails.
 2. Give the client a control panel account (a welcome link; never type a password for
    them). Show them how to edit a page from their phone.
 3. Go through the agreed review rounds. Keep each round's changes in one list.
@@ -83,7 +87,8 @@ Bing Webmaster Tools can import everything from Search Console in one step.
 
 ## 6. Going live (production)
 
-1. Remove `HIDE_FROM_SEARCH` (or set it empty), and run `hammer web:install` again.
+1. Set `APP_ENV="production"`, and run `hammer web:install` again so search engines may
+   list the site. From now on the doctor fails on anything a live site needs.
 2. Set `TIMEZONE`, so the site's day starts at the business's midnight.
 3. **Email** ([[Email]]): `MAIL_FROM` (the mailbox from step 3), and `SMTP_HOST`,
    `SMTP_PORT` and `SMTP_PASSWORD` so it sends through that mailbox. `VISIT_REPORT_TO` is

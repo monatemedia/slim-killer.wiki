@@ -170,7 +170,7 @@ copy `.env.example` and edit it by hand.
 | `GITHUB_TOKEN` | The fine-grained token (step 8). Never commit it. | |
 | `GITHUB_CONTENT_FOLDER` | The folder in the repository that holds the content. | `content` |
 | `WEB_ROOT` | The folder the website is served from. | `~/domains/example.com/public_html` |
-| `HIDE_FROM_SEARCH` | `true` on a test copy (a staging address): asks search engines not to list the website. Run `web:install` again after changing it. Leave empty on the real site. | `true` |
+| `APP_ENV` | Where this runs: `local` (a developer's computer), `staging` (a test copy, hidden from search engines; run `web:install` after changing it) or `production` (the live website, and the doctor is strict). Replaces `LOCAL_WEBSITE` and `HIDE_FROM_SEARCH`, which still work while it's empty. | `production` |
 | `MAIL_FROM` | The mailbox Slim Killer sends email from. It must be on the website's own domain, or the host may refuse it. | `website@example.com` |
 | `VISIT_REPORT_TO` | Who gets the [[visit report|Visit-counter#the-daily-email]] every morning. Empty: no report. | `owner@example.com` |
 | `VISIT_EVENTS_MONTHS` | How many months the visit counter keeps single events. Empty keeps them for good; the daily totals are always kept. Set `25` for a site that must follow France's rules. | |
