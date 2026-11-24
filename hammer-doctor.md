@@ -32,6 +32,8 @@ functions, limits and image support.
 - *PHP for cron and hammer*: the binary to use, and every PHP version installed.
 - *Storage folder*: can Slim Killer write its files?
 - *GitHub*: can this server reach `api.github.com` and `codeload.github.com`?
+- *Saving*: which repository saves go to (`GITHUB_REPOSITORY`). On a developer's computer
+  it fails when that isn't the repository the content (`CONTENT_DIR`) came from.
 - *Updates*: is this the newest Slim Killer? It asks GitHub for the newest release tag
   and warns when there's a newer one, with the commands to update.
 - *Cron*: has `hammer cron:run` run in the last three minutes, and with which PHP?
