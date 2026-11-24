@@ -13,6 +13,7 @@
 - [[Backups]]
 - [[Alerts]]
 - [[Email]]
+- [[Search Console and Bing]]
 
 **How we build**
 

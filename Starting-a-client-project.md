@@ -81,10 +81,12 @@ Signed in as the client's Gmail:
    as the website.
 2. **Google Analytics (GA4)**, if the site uses it: a property, its measurement ID in the
    site, behind the cookie card. Mark the contact form as a key event.
-3. **Search Console:** add the domain (DNS check), and submit the sitemap after launch.
+3. **Search Console:** add the domain as a Domain property (a TXT record in its DNS), and
+   add yourself as a user ([[Search Console and Bing]]).
 4. **Google Cloud, for backups:** the Desktop app and its keys ([[Backups]]).
 
-Bing Webmaster Tools can import everything from Search Console in one step.
+Then **Bing Webmaster Tools**: sign in with Google, as the client's Gmail (not a new
+Microsoft account), and import the site from Search Console in one step.
 
 ## 6. Going live (production)
 
@@ -116,7 +118,9 @@ Then check, in this order:
 - [ ] Send the contact form once: it arrives, and not in spam.
 - [ ] Edit a page from a phone, and see it live within a few minutes.
 - [ ] The next morning: the visit report arrives, and cron's backup is on Google Drive.
-- [ ] Search Console: the sitemap is submitted and read.
+- [ ] Search Console: `sitemap-index.xml` submitted and read ("Success"), and indexing
+      requested for the home page and the main pages. Bing has the sitemap too
+      ([[Search Console and Bing]]).
 
 ## 7. Handing over
 
