@@ -126,5 +126,29 @@ publishing path does not change when it does.
 - [ ] No MDX or HTML in bodies (rule 8).
 - [ ] `npm ci && npm run build` works on a clean checkout (rule 11).
 
-*Planned:* `hammer site:check`, which checks these rules automatically, the way
-[[hammer doctor]] checks a host.
+## `hammer site:check`
+
+Checks a site against these rules, the way [[hammer doctor]] checks a host. Run it on
+your own computer, from Slim Killer's folder, after a build:
+
+```sh
+cd ~/Herd/client-site/site && npm run build
+cd ~/Herd/slim-killer && php hammer site:check ../client-site
+```
+
+Without a folder it checks the site `CONTENT_DIR` points at. It only reads files, and
+ends with "Follows the Astro site rules" when nothing fails (exit code 0, or 1 with a
+FAIL, for a GitHub workflow). Six sections:
+
+| Section | What it checks |
+|---|---|
+| Layout | `site/` and `content/`, `content/settings/index.md`, the build workflow, an address in `site/slim-killer.json` for every content folder, redirects within the site (rules 1, 5, 14) |
+| Content | no SVG, GIF or ICO in `content/images/`; file names that are web addresses; no MDX, no HTML in bodies; UTF-8 without a byte-order mark and Unix line endings, a warning (rules 3, 8, 9, 10) |
+| Schemas | a schema for every content folder, a title on every field, `input: "image"` on every image (rules 4, 6). Read from `site/.astro/collections/`, so run `npx astro sync` or a build first |
+| Build | Node in `engines` (and `.nvmrc`), `package-lock.json`, Astro 7, `site:` in `astro.config`, no `.htaccess` in `site/public/` (rules 11, 12, 13) |
+| Search engines and AI search | a sitemap, `robots.txt` pointing to it, schema.org JSON-LD in the layout; `llms.txt` is only mentioned when it's missing |
+| Built pages | in `site/dist`: the sitemap, and on every page a search engine may list a title, a description, a canonical address, schema.org data and a share image. Redirect pages, the 404 page and `noindex` pages are left out |
+
+Not checked, because a person judges them better: client-editable words written into
+`.astro` files (rule 2), field names against [[Field names and building blocks]], and
+long-text fields' `input`.

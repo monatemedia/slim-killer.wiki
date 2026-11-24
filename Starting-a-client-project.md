@@ -39,8 +39,9 @@ recovery.
    opt out.
 3. Build the pages, the collections and the contact form ([[Contact form]]).
 
-**Done when:** the site builds with no errors and no warnings, and every page can be
-edited from the local control panel.
+**Done when:** the site builds with no errors and no warnings, `php hammer site:check
+../client-site` (after `npm run build` in its `site/`) shows no FAIL, and every page can
+be edited from the local control panel.
 
 ## 3. The domain, the host and email
 
