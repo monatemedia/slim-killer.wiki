@@ -47,6 +47,18 @@ path of a newer PHP it found on the server. Use that path from now on, for examp
 /opt/alt/php84/usr/bin/php hammer doctor
 ```
 
+Then make `hammer` work on its own, with that PHP, from any folder:
+
+```sh
+/opt/alt/php84/usr/bin/php hammer shortcut
+source ~/.bashrc
+```
+
+It writes `~/bin/hammer`, a three-line script that runs Slim Killer with the PHP you
+started it with, and adds `~/bin` to the PATH in `~/.bashrc` (one marked line). From now
+on it's just `hammer doctor`, and every hint Slim Killer prints says it that way too. Run
+`hammer shortcut` again if the host's PHP changes. Cron keeps its own full line (step 5).
+
 ## 4. Check the website too
 
 The website can run a different PHP from the command line, and only a real web request
