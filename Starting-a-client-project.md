@@ -98,7 +98,12 @@ Bing Webmaster Tools can import everything from Search Console in one step.
 4. Backups: `hammer backup:connect`, then `hammer backup:key`. **Save the key in your
    password manager** under the client's website. Then `hammer backup` and
    `hammer backup:check`.
-5. Redirect the old website's addresses to the new pages, if there was one.
+5. Redirect the old website's addresses to the new pages, if there was one. List every
+   address it had (its sitemap, Search Console's Pages report, and the visit history if
+   it had one), and add each old one to `redirects` in the site's `slim-killer.json`,
+   pointing at the page that replaces it. Each becomes a single 301. In the first weeks,
+   Visits lists **Pages not found** with where each link was: add a redirect for any old
+   address that still turns up.
 6. Flush the host's CDN.
 
 Then check, in this order:
