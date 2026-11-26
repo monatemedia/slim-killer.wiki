@@ -53,6 +53,26 @@ Two-factor is required for everyone, so the first sign-in sets it up:
 The page then shows **eight recovery codes**, once. **Download** saves them as a text
 file. Each signs in once, in place of the six-digit code.
 
+## An email for a new browser, or a recovery code
+
+Each person gets an email when **their** account signs in:
+
+- **from a browser it hasn't used before**, with when, which browser ("Chrome on
+  Windows", "Safari on an iPhone") and the IP address;
+- **with a recovery code**, every time, even from a known browser, with how many codes are
+  left. A recovery code means the phone wasn't used.
+
+The email goes to that person only, never to the administrator. If it wasn't them, it
+says to ask for a reset straight away (`hammer user:reset`, below).
+
+- The browser an account was set up in is known from the start: no email for it.
+- Signing out and in again from a known browser stays quiet.
+- A browser is known by a random value in its own cookie (`sk_browser`, kept 400 days,
+  only a hash stored on the server). A browser whose cookies were cleared, or a private
+  window, counts as new.
+- The email is sent after the page has loaded, so signing in isn't kept waiting. Without
+  `MAIL_FROM` nothing is sent.
+
 ## Passwords found in data breaches
 
 When someone chooses a password from a welcome link, Slim Killer asks
@@ -74,8 +94,8 @@ locking anyone out, and `breach_check_skipped` is written to the audit log. The
 php hammer user:reset --email=client@example.com
 ```
 
-This clears the password, two-factor and recovery codes, signs the person out
-everywhere, and prints a new welcome link. They start again from the welcome page.
+This clears the password, two-factor and recovery codes, forgets their browsers, signs
+the person out everywhere, and prints a new welcome link. They start again from the welcome page.
 Remind them to delete the old entry from their authenticator app.
 
 ## What keeps it safe
@@ -89,8 +109,8 @@ Remind them to delete the old entry from their authenticator app.
 - **Every form** carries a token, so another website cannot act for someone signed in.
 - **The pages** run under a strict Content Security Policy: no inline scripts or styles,
   nothing from other sites.
-- **An audit log** records sign-ins, failed sign-ins, password and two-factor changes,
-  and resets.
+- **An audit log** records sign-ins, sign-ins from a new browser, failed sign-ins,
+  password and two-factor changes, and resets.
 
 ## Other commands
 
