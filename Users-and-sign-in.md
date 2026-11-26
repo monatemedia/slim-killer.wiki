@@ -107,6 +107,19 @@ says to ask for a reset straight away (`hammer user:reset`, below).
   forgot-password link, Preferences), it can't be one of the person's last three. A
   reset doesn't clear this.
 
+## If your codes may have been seen
+
+| What may have been seen | What to do |
+|---|---|
+| A six-digit code | Nothing: it changes every 30 seconds and works once. Change the password if you're worried. |
+| The recovery codes | **Preferences → Two-factor → Make new recovery codes.** The old ones stop working. |
+| The setup key or QR code, or you have a new phone | **Preferences → Two-factor → Set up two-factor again.** Scan the new code and type a code from it; only then does the old app stop working. New recovery codes come with it, and your other devices are signed out. |
+| The phone is lost or stolen | Ask for a reset (People page, or `hammer user:reset`). |
+
+Both Preferences options ask for the password and a code from the app in use now, so a
+stolen password, or a browser left signed in, can't replace two-factor. Each sends the
+person an email and goes in the audit log.
+
 ## Passwords found in data breaches
 
 When someone chooses a password from a welcome link, Slim Killer asks
