@@ -25,11 +25,12 @@ someone saves.
 
 ## Who gets them
 
-`ALERTS_TO` in `.env`. When it's empty, alerts go to `VISIT_REPORT_TO`, the person who
-gets the morning report. They're sent from `MAIL_FROM`, like the report.
+Each person chooses in **Preferences → Emails**: "Email me when something stops working".
+**Administrators start with it on**, site owners with it off. Alerts go from `MAIL_FROM`,
+like the visit report.
 
-A developer looking after several sites usually sets `ALERTS_TO` to their own address,
-and leaves the morning report going to the client.
+While nobody has it on, alerts go to `ALERTS_TO` in `.env`, or to `VISIT_REPORT_TO` when
+that is empty.
 
 Try it:
 

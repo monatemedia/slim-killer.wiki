@@ -80,20 +80,37 @@ A second page, a tap or a form takes the source of the visitor's first event tha
 Because the secret is deleted at midnight, a visitor who comes back tomorrow gets a new
 code. So "visitors" over a week means visitors added up day by day.
 
-## The daily email
+## The visit report
 
-Every morning after 06:00 (site time), cron emails yesterday's numbers next to the
-average of the 7 days before, with where visitors came from, the pages, the pages not
-found, the buttons tapped, the forms sent and the devices. Set two lines in `.env`:
+Each person chooses in **Preferences → Emails** when they get the visit report: never,
+every day, every week on a day, or every month on a date (or the last day), at an hour
+in the site's time zone. Preferences shows when the next one comes.
+
+| Report | Covers | Compared with |
+|---|---|---|
+| Daily | the day before | the average of the 7 days before |
+| Weekly | the 7 days before | the average of the 4 weeks before |
+| Monthly | the month up to the day before (sent on the 1st: last month) | the month before that |
+
+Each lists where visitors came from, the pages, the pages not found, the buttons tapped,
+the forms sent and the devices.
+
+A **site owner starts with the report weekly, Monday 07:00**; an administrator starts
+without it. Each report goes once per period; if the host refuses it, cron tries again on
+its next run (every 15 minutes). It is written from the
+[[email layout|Glossary#email-layout]], like every email Slim Killer sends.
+
+### The fallback: VISIT_REPORT_TO
+
+While nobody has chosen the report in Preferences, it goes as it always did: yesterday's
+numbers, every morning after 06:00, to `VISIT_REPORT_TO`:
 
 ```sh
 MAIL_FROM="website@example.com"       # a mailbox on the website's own domain
 VISIT_REPORT_TO="owner@example.com"
 ```
 
-Each day's report goes once. If the host refuses it, cron tries again an hour later.
-It is written from the [[email layout|Glossary#email-layout]], like every email Slim
-Killer sends.
+Once anyone has chosen it, `VISIT_REPORT_TO` waits.
 
 ## Reading the numbers
 
