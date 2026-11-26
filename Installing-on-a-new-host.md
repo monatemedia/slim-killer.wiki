@@ -119,7 +119,8 @@ Running `install` again on an installed site changes nothing and says so.
 Saving commits to the site's GitHub repository; publishing fetches the built site from
 its `dist` branch. Both use one **fine-grained token** on that one repository, with
 **Contents: read and write** and **Actions: read** (Actions lets the panel show how far
-a publish has got). Make a webhook secret too:
+a publish has got), and nothing else. How to make it, and why it can be left without an
+expiry date, is on [[GitHub for a client site]]. Make a webhook secret too:
 
 ```sh
 /opt/alt/php84/usr/bin/php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"

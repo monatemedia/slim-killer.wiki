@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Host requirements]]
 - [[Starting a client project]]
+- [[GitHub for a client site]]
 - [[Choosing a host]]
 - [[Installing on a new host]]
 - [[hammer doctor]]

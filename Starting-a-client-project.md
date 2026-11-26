@@ -31,7 +31,8 @@ recovery.
 
 ## 2. The website, on your own computer
 
-1. Make the site's repository from the Astro starter, and point your local Slim Killer at
+1. Make the site's repository from the Astro starter, in the client's own GitHub
+   organization with you as a second owner ([[GitHub for a client site]]), and point your local Slim Killer at
    its content (`CONTENT_DIR`, `SCHEMA_DIR`), with `APP_ENV="local"`: the built site
    at the root of your `.test` address, and email saved to `storage/mail` to look at,
    not sent.
