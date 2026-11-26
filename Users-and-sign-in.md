@@ -13,6 +13,27 @@ No shared logins.
 `hammer install` makes the first user an administrator. `user:create` makes site owners
 unless told otherwise.
 
+## People, in the panel
+
+**People** on the dashboard lists everyone who can use the control panel, with when they
+last signed in, or whether their welcome link is still waiting. From there:
+
+- **Add someone:** name, email address and, for administrators, the role. They get a
+  welcome link by email. It is also shown once on the page, to send by WhatsApp if the
+  email doesn't arrive.
+- **Reset someone:** for a forgotten password or a lost phone. The same as
+  `hammer user:reset`, with the new welcome link sent the same way.
+- **Remove someone:** the account goes and they're signed out at once. What they changed
+  on the website stays, and the audit log keeps what they did.
+
+| Who | Can add, reset and remove |
+|---|---|
+| **Administrator** | anyone |
+| **Site owner** | site owners |
+
+Nobody resets or removes themself, so a site always keeps an administrator. Each step asks
+first. Without `MAIL_FROM` nothing is emailed: send the link shown on the page.
+
 ## Welcome links: nobody types a password on the server
 
 Accounts never start with a password. `install`, `user:create` and `user:reset` print a
@@ -73,6 +94,19 @@ says to ask for a reset straight away (`hammer user:reset`, below).
 - The email is sent after the page has loaded, so signing in isn't kept waiting. Without
   `MAIL_FROM` nothing is sent.
 
+## Your own password
+
+- **Change it** on **Preferences**, after typing the current one. Your other devices are
+  signed out, and you get an email saying the password changed.
+- **Forgot it?** "Forgot your password?" on the sign-in page emails a link to choose a
+  new one. It works for an hour, once, and the code from the authenticator app is still
+  asked afterwards: an email alone never signs anyone in. The page answers the same
+  whether or not an address has an account, and sends at most three links an hour to
+  one address.
+- **Not one of your last three.** However a password is set (welcome link,
+  forgot-password link, Preferences), it can't be one of the person's last three. A
+  reset doesn't clear this.
+
 ## Passwords found in data breaches
 
 When someone chooses a password from a welcome link, Slim Killer asks
@@ -88,7 +122,9 @@ If the service can't be reached (it allows 5 seconds), the check is skipped rath
 locking anyone out, and `breach_check_skipped` is written to the audit log. The
 12-character rule still applies.
 
-## Lost phone, forgotten password
+## Lost phone
+
+A lost phone needs a reset: from the People page, or on the server:
 
 ```sh
 php hammer user:reset --email=client@example.com
@@ -110,7 +146,8 @@ Remind them to delete the old entry from their authenticator app.
 - **The pages** run under a strict Content Security Policy: no inline scripts or styles,
   nothing from other sites.
 - **An audit log** records sign-ins, sign-ins from a new browser, failed sign-ins,
-  password and two-factor changes, and resets.
+  password and two-factor changes, people added, reset and removed, and forgot-password
+  requests.
 
 ## Other commands
 
