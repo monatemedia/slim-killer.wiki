@@ -53,7 +53,9 @@ be edited from the local control panel.
 3. Make the mailbox the website will send from, on the site's own domain, for example
    `website@example.com`, with the mail provider's DNS records (MX, its SPF include and
    DKIM). Save its password in your password manager. Slim Killer doesn't send through
-   it yet: that's at go-live (step 6).
+   it yet: that's at go-live (step 6). Always a mailbox for the website, never one of
+   the client's own: its password lives in a file on the server, so if that file ever
+   leaks, only the website's mailbox is exposed, not the client's inbox.
 
 **Done when:** `hammer doctor` passes on the host, and the domain answers over HTTPS.
 

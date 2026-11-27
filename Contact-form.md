@@ -18,6 +18,12 @@ are in the [[Glossary]], under Forms.
 3. **The form.** The `ContactForm` component posts to `/contact.php` with the fields
    `name`, `contact` (WhatsApp number or email), `website` (optional) and `message`,
    plus the hidden field `company_fax` and `started` (set by the page's script).
+   **For visitors from abroad**, set `'fields' => 'phoneAndEmail'`: the form then has
+   `phone` (international form, `type="tel"` so phones show the number pad, starting
+   with `+`, the page's script grouping the digits as they're typed) and `email`, both
+   needed, and no `contact` or `website`. The server checks both itself; the script only
+   helps people type. First built for a tour operator whose visitors are mostly from
+   Germany, Austria and Switzerland.
 4. **Two small pages** for visitors without JavaScript: `/contact/thanks/` and
    `/contact/problem/`, kept out of search results.
 
@@ -66,7 +72,13 @@ after where `contact.php` sits would leave held messages behind.
 
 ## Before a site goes live
 
-- [ ] `contactForm.from` is an address on the site's own domain.
+- [ ] `contactForm.from` is a mailbox of the website's own, such as
+      `website@example.com`, never one of the client's own mailboxes. Its password sits in
+      Slim Killer's `.env` on the server; if the server is ever broken into, a website
+      mailbox is all that's exposed, not the client's inbox and everything in it, and
+      its password can be changed without disturbing anyone's email.
+- [ ] While testing, messages go to you (the site's `email` setting, or `to` in the
+      config page); switch to the client's address once a real message has arrived.
 - [ ] The domain's SPF record includes the host's mail servers (Hostinger:
       `include:_spf.mail.hostinger.com`), or the emails land in spam.
 - [ ] Send a real message from a phone, as WhatsApp and as email. Check it arrives,

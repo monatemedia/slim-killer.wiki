@@ -86,8 +86,11 @@ token** ([[Installing on a new host]], step 8):
   after the site); if you part ways, the client or the next developer makes a new one and
   puts it in `.env`.
 
-If the organization refuses fine-grained tokens, or caps their lifetime, change that under
-the organization's **Settings → Personal access tokens**.
+A new organization caps fine-grained tokens at 366 days and wants each one approved. Before
+you make the token, open the organization's **Settings → Personal access tokens**: under
+**Set maximum lifetimes**, untick **Fine-grained personal access tokens must expire** and
+save. Leave **Require administrator approval** on: after generating the token, approve it
+yourself under **Personal access tokens → Pending requests** (you're an owner).
 
 **Why no expiration is acceptable here:** the token can only add commits to one website's
 repository. A leaked token could publish unwanted changes to the website, which show in
