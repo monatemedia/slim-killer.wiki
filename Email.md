@@ -49,7 +49,10 @@ or "View source") look for `dkim=pass` and `dmarc=pass`.
 
 ## Other mail providers
 
-Any provider with SMTP works: Google Workspace (`smtp.gmail.com`, 587, with an app
+**Hostinger Email** (MX `mx1.hostinger.com`): `SMTP_HOST="smtp.hostinger.com"`, port 465.
+Which provider a domain uses is in its MX records: check the DNS zone, not the web host.
+
+Any other provider with SMTP works: Google Workspace (`smtp.gmail.com`, 587, with an app
 password), Microsoft 365 (`smtp.office365.com`, 587), Zoho (`smtp.zoho.com`, 465).
 Check the provider's own page for the address and port.
 

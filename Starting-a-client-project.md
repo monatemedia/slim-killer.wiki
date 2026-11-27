@@ -48,9 +48,20 @@ be edited from the local control panel.
 
 1. Choose the host ([[Choosing a host]]) and run [[hammer doctor]] on it before anything
    else.
-2. DNS: point the domain at the host; set SPF and a DMARC record (start with `p=none`);
-   remove records nothing uses.
-3. Make the mailbox the website will send from, on the site's own domain, for example
+2. **Download the domain's DNS zone first** (on Hostinger: Domains, DNS / Nameservers,
+   export) and keep it in the project. It shows how email really works before you change
+   anything: the MX records name the mail provider (`mx1.hostinger.com` is Hostinger
+   Email, `mx1.titan.email` is Titan, Google and Microsoft have their own), the
+   `_domainkey` records show who signs with DKIM, and SPF lists who may send. The
+   provider decides the website's mail server (`SMTP_HOST`, the contact form's
+   `smtpHost`): don't assume it from the web host, as one client on Hostinger had
+   Hostinger Email while another had Titan.
+3. DNS: point the domain at the host; set SPF and a DMARC record (start with `p=none`,
+   with `rua=mailto:` your own address so the reports come to you; for a client's
+   domain, also add `clientdomain.com._report._dmarc` with `v=DMARC1` on your own
+   domain, or providers won't send another domain's reports to you). Note records that
+   look unused for the end of the project, rather than deleting them now.
+4. Make the mailbox the website will send from, on the site's own domain, for example
    `website@example.com`, with the mail provider's DNS records (MX, its SPF include and
    DKIM). Save its password in your password manager. Slim Killer doesn't send through
    it yet: that's at go-live (step 6). Always a mailbox for the website, never one of
