@@ -55,11 +55,19 @@ client, in their own Drive.
 ### 1. A Google Cloud app in the client's account (once per client, about 10 minutes)
 
 1. Sign in to [console.cloud.google.com](https://console.cloud.google.com) as the
-   client's Gmail account, and make a project, for example "Acme website".
-2. **APIs and services, Library:** find **Google Drive API** and choose **Enable**.
-3. **Google Auth Platform** (OAuth consent screen): give the app a name ("Acme
-   website"), the client's Gmail as the support and contact email, and **External** as
-   the audience.
+   client's Gmail account. The first time, Google asks for the country and the terms.
+   **Choose the project before anything else.** A new Gmail account often has one
+   already, "My First Project", made by Google: open **Select a project** and choose
+   the **All** tab (the Recent tab can look empty). Use that one and rename it under
+   **IAM and admin, Settings** ("Acme website"), or choose **New project**. A new
+   project isn't selected after Create: choose it from the notification or the picker.
+   Check the top bar shows its name before going on. Its ID is made by Google and can
+   differ from what the form showed, so never type a project ID into a link.
+2. **APIs and services, Library:** find **Google Drive API** and choose **Enable**. With
+   no project chosen, Google quietly enables it in "My First Project" instead.
+3. **Google Auth Platform, Get started:** four short parts. App name ("Acme website")
+   and the client's Gmail as the support email; **External** as the audience; the
+   client's Gmail as the contact email; tick the agreement, then **Create**.
 4. **Branding:** add the website's address as the **App home page**, its privacy page as
    the **Privacy policy link**, and the bare domain under **Authorised domains**. Leave
    the logo empty: a logo makes Google review the app first. Save.
@@ -68,23 +76,30 @@ client, in their own Drive.
    that asks only for `drive.file` doesn't need it, so confirm. This step matters: an
    app left in **Testing** has its connection expire after 7 days, and backups stop
    reaching Drive. `drive.file` needs no review by Google to publish.
-6. **Clients, Create client:** type **Desktop app**, any name. Copy the **Client ID** and
-   **Client secret**.
+6. **Data Access, Add or remove scopes:** filter on `drive.file`, tick
+   `.../auth/drive.file`, **Update**, then **Save** at the bottom of the page. It's the
+   only permission the backups need, and it shows under "non-sensitive scopes".
+7. **Clients, Create client:** type **Desktop app**, name "Slim Killer backups". **Leave
+   the dialog with the Client ID and Client secret open** until both are on the host:
+   Google may not show the secret again.
 
 ### 2. On the host
 
-1. Add both to `.env`, next to the other settings:
+1. Add both to `.env`. This line, run in the Slim Killer folder, asks for the Client ID
+   and then the secret (hidden as you paste), and replaces any earlier ones:
 
    ```
-   GOOGLE_CLIENT_ID="…"
-   GOOGLE_CLIENT_SECRET="…"
+   sed -i '/^GOOGLE_CLIENT_ID=/d;/^GOOGLE_CLIENT_SECRET=/d' .env && { [ -z "$(tail -c1 .env)" ] || echo >> .env; } && read -rp "Client ID: " GID && read -rsp "Client secret (hidden): " GSECRET && echo && printf 'GOOGLE_CLIENT_ID="%s"\nGOOGLE_CLIENT_SECRET="%s"\n' "$GID" "$GSECRET" >> .env && unset GID GSECRET && grep -o '^GOOGLE_CLIENT_[A-Z]*' .env
    ```
 
-   The secret is a secret: it stays in `.env`, never in git or a message.
+   The secret is a secret: it stays in `.env`, never in git or a message. Close
+   Google's dialog once it's saved.
 2. Run `php hammer backup:connect`. It prints a link.
-3. Open the link in a browser **signed in to the client's Gmail**, and choose **Allow**.
-   If Google warns that it hasn't verified the app, it's the client's own app: choose
-   Advanced, then continue.
+3. Open the link in a browser **signed in to the client's Gmail**. Google shows "Choose
+   an account" (choose the client's), then what the app may do: "only the specific
+   Google Drive files you use with this app". Choose **Continue**. An app in production
+   asking only for `drive.file` gets no "unverified app" warning; if one appears, it's
+   the client's own app: choose Advanced, then continue.
 4. The browser then fails to load a page at `127.0.0.1` ("Unable to connect"). That's
    expected.
 
@@ -93,18 +108,21 @@ client, in their own Drive.
    > `http://127.0.0.1:53682/?state=…`, with `code=` in it. That's the one. Click in the
    > address bar, press Ctrl+A, then Ctrl+C.
 
-   Within a few minutes, run this with that address between the single quotes:
+   Within a few minutes, run this line and paste the address at its prompt:
 
    ```
-   php hammer backup:connect --code='http://127.0.0.1:53682/?state=…'
+   read -rp "Paste the 127.0.0.1 address: " ADDR && php hammer backup:connect --code="$ADDR"; unset ADDR
    ```
 
-   It says "Connected." The code works once: if it fails, run `php hammer backup:connect`
-   again for a new link.
+   It says "Connected." Don't paste the address on its own at the shell prompt: its `&`
+   signs split it into background jobs, nothing reaches Google, and the code is left in
+   the shell's history (`history -c` clears it). The code works once: if it fails, run
+   `php hammer backup:connect` again for a new link.
 
 5. Run `php hammer backup:key`. It adds `BACKUP_KEY` to `.env` and shows it once.
    **Save it in your password manager**, under the client's website, before anything
-   else. Don't paste it into a chat, an email or a screenshot.
+   else, and check it pasted whole. Then run `clear` so it isn't left on screen. Don't
+   paste it into a chat, an email or a screenshot.
 6. Run `php hammer backup` to send the first one, then `php hammer backup:check` to
    test-restore it. Both should say so in green.
 
