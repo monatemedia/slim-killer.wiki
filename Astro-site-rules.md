@@ -113,6 +113,45 @@ template builds the site and publishes it to the `dist` branch, and the host fet
 (see [[Glossary]]: build, fetch, release). The control panel arrives later; the
 publishing path does not change when it does.
 
+**15. The build writes CSS that older phones can read.** Set `cssTarget` in
+`astro.config.mjs`:
+
+```js
+export default defineConfig({
+  vite: {
+    build: { cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'] },
+  },
+});
+```
+
+*Why:* Astro 7's build rewrites `@media (max-width: 544px)` in the newer range form,
+`@media (width<=544px)`. Safari reads that form only from iOS 16.4. An iPhone that stops at
+iOS 15 (an iPhone 7, for example) skips every rule written that way, so the whole phone
+layout is ignored and the visitor gets the desktop layout squeezed onto a small screen.
+Newer phones and desktop browsers show the site correctly, so nothing looks wrong until
+someone opens it on an older iPhone. Naming older browsers makes the build write
+`(max-width:544px)` again.
+
+To check a build, look for the range form in the built CSS:
+
+```sh
+cd site && npm run build
+grep -o '@media[^{]*' dist/_astro/*.css | sort | uniq -c
+```
+
+Every line should read `(max-width:…)` or `(min-width:…)`, never `(width<=…)` or
+`(width>=…)`. Astro also writes small styles straight into the page, so check the pages too:
+
+```sh
+grep -o '@media[^{]*' dist/index.html | sort | uniq -c
+```
+
+**Test every site on an older phone before it goes live,** and again after an Astro upgrade.
+We send each new client a website check report from our own audit tool, which looks for
+this. Without one, Google's Lighthouse covers speed, layout shift and accessibility, but it
+runs in a current version of Chrome, so it won't catch this problem: use the check above,
+or open the site on an older iPhone.
+
 ## Checklist before step 3
 
 - [ ] The layout matches rule 1.
@@ -125,6 +164,7 @@ publishing path does not change when it does.
       building blocks (rule 6).
 - [ ] No MDX or HTML in bodies (rule 8).
 - [ ] `npm ci && npm run build` works on a clean checkout (rule 11).
+- [ ] `cssTarget` is set, and the built CSS has no `(width<=…)` media queries (rule 15).
 
 ## `hammer site:check`
 
