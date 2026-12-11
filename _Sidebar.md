@@ -9,6 +9,7 @@
 - [[hammer doctor]]
 - [[Users and sign in]]
 - [[Contact form]]
+- [[Google reviews section]]
 - [[Visit counter]]
 - [[Website bar]]
 - [[Backups]]

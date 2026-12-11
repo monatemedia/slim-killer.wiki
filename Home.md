@@ -19,6 +19,7 @@ fetches the finished build. The host only needs PHP.
 
 - [[Build philosophy]]: the twelve rules, one page each.
 - [[Astro site rules]]: how to build a client's Astro site so Slim Killer can be added later.
+- [[Google reviews section]]: a business's Google reviews on its site, and how to build it again.
 - [[Glossary]]: one word for each idea, and the words we avoid.
 - [[Writing for clients]]: how to write anything a client reads.
 
